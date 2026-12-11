@@ -1,0 +1,23 @@
+{
+  "id": "02-unsigned-section-headers",
+  "title": "Synthetic Case 02 - Unsigned Section Headers (Deposits vs Withdrawals)",
+  "bank_style": "US Commercial Checking (BofA-style)",
+  "account_id": "SYN-US-0002",
+  "account_type": "CHECKING",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-02-01",
+  "period_end": "2026-02-28",
+  "opening_minor": 2845010,
+  "deposits_minor": 946090,
+  "withdrawals_minor": 423500,
+  "closing_minor": 3367600,
+  "transaction_count": 4,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "unsigned_sections",
+    "subtotal_rows"
+  ],
+  "synthetic_only": true
+}

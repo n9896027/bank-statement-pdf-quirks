@@ -1,0 +1,81 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 1225 >>
+stream
+BT
+/F2 10 Tf
+1 0 0 1 42 740 Tm
+(GULF HORIZON CORPORATE BANK UAE  |  [AR-HEADER-RTL-BLOCK]) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(Account: AE00-0000-0000-0006 | Currency: AED | Period: 01/06/2026 - 30/06/2026) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(Opening Balance: 85,000.00 CR  |  Closing Balance: 75,639.00 CR) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 684 Tm
+(TXN DATE   VAL DATE   NARRATIVE                  DEBIT     CREDIT    BALANCE) Tj
+/F1 9 Tf
+1 0 0 1 42 670 Tm
+(03/06/2026 03/06/2026 UAEFTS INWARD REMITTANCE    0.00  24,000.00 109,000.00 CR) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(                      DUBAI TRADING LLC) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+(09/06/2026 09/06/2026 DEWA UTILITY AUTOPAY    1,850.50       0.00 107,149.50 CR) Tj
+/F1 9 Tf
+1 0 0 1 42 628 Tm
+(                      REF 882104) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+(18/06/2026 18/06/2026 UAEFTS TRANSFER FEE        10.50       0.00 107,139.00 CR) Tj
+/F1 9 Tf
+1 0 0 1 42 600 Tm
+(                      + 5% VAT) Tj
+/F1 9 Tf
+1 0 0 1 42 586 Tm
+(27/06/2026 27/06/2026 WPS SALARY DISBURSEMENT 31,500.00      0.00  75,639.00 CR) Tj
+/F1 9 Tf
+1 0 0 1 42 572 Tm
+(                      JUNE) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 06 - UAE Bilingual Mixed Headers & Zero Placeholders) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001542 00000 n 
+0000001678 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1834
+%%EOF

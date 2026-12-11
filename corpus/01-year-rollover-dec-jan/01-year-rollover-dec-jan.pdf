@@ -1,0 +1,87 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 1344 >>
+stream
+BT
+/F2 11 Tf
+1 0 0 1 42 740 Tm
+(NORTHWIND BUSINESS BANK - SYNTHETIC STATEMENT) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(Account: XXXX-0001 | Period: December 16, 2025 through January 15, 2026) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(Beginning Balance: $15,000.00   Ending Balance: $23,579.50) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(------------------------------------------------------------------------) Tj
+/F2 9 Tf
+1 0 0 1 42 684 Tm
+(DEPOSITS AND ADDITIONS) Tj
+/F1 9 Tf
+1 0 0 1 42 670 Tm
+(DATE   DESCRIPTION                                             AMOUNT) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(12/28  STRIPE PAYOUT MERCH-8812                              4,250.50) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+(01/02  ACME CLIENT WIRE INV-904                              8,900.00) Tj
+/F1 9 Tf
+1 0 0 1 42 628 Tm
+(Total Deposits and Additions                                13,150.50) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+() Tj
+/F2 9 Tf
+1 0 0 1 42 600 Tm
+(ELECTRONIC WITHDRAWALS) Tj
+/F1 9 Tf
+1 0 0 1 42 586 Tm
+(DATE   DESCRIPTION                                             AMOUNT) Tj
+/F1 9 Tf
+1 0 0 1 42 572 Tm
+(12/30  AWS CLOUD SERVICES US-EAST                            1,120.75) Tj
+/F1 9 Tf
+1 0 0 1 42 558 Tm
+(01/05  GUSTO PAYROLL TAX DEBIT                               3,450.25) Tj
+/F1 9 Tf
+1 0 0 1 42 544 Tm
+(Total Electronic Withdrawals                                 4,571.00) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 01 - Year-Rollover Dec-to-Jan \(MM/DD Omitted Year\)) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001661 00000 n 
+0000001797 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1953
+%%EOF

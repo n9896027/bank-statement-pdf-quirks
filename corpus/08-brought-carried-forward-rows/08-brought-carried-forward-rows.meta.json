@@ -1,0 +1,24 @@
+{
+  "id": "08-brought-carried-forward-rows",
+  "title": "Synthetic Case 08 - Multi-Page Brought/Carried Forward Rows",
+  "bank_style": "UK/HK/AU Page-Break Forwarded Balances",
+  "account_id": "SYN-HK-0008",
+  "account_type": "CHECKING",
+  "currency": "AUD",
+  "decimals": 2,
+  "period_start": "2026-08-01",
+  "period_end": "2026-08-31",
+  "opening_minor": 1800000,
+  "deposits_minor": 715050,
+  "withdrawals_minor": 555050,
+  "closing_minor": 1960000,
+  "transaction_count": 4,
+  "page_count": 2,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "carried_forward",
+    "cr_dr_balance_suffix",
+    "multi_page"
+  ],
+  "synthetic_only": true
+}

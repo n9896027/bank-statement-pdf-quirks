@@ -1,0 +1,75 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 1068 >>
+stream
+BT
+/F2 11 Tf
+1 0 0 1 42 740 Tm
+(HEARTLAND LEGACY BANK - SYNTHETIC STATEMENT) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(Statement Cycle: Apr 01, 2026 - Apr 30, 2026 | Acct: XXXX-0004) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(Previous Balance: 5,000.00   Current Balance: 5,785.00) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 684 Tm
+(DATE     DESCRIPTION                                       AMOUNT) Tj
+/F1 9 Tf
+1 0 0 1 42 670 Tm
+(Apr 03   CLIENT RETAINER ACH DEPOSIT                     3,250.00) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(Apr 08   SOFTWARE SUBSCRIPTION DEBIT                     1,245.60-) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+(Apr 15   WIRE TRANSFER FEE ADJUSTMENT                     \(320.00\)) Tj
+/F1 9 Tf
+1 0 0 1 42 628 Tm
+(Apr 24   EQUIPMENT VENDOR ACH                              899.40-) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 600 Tm
+(Ending Balance as of Apr 30, 2026                        5,785.00) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 04 - Trailing Minus Signs & Parenthesized Negatives) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001385 00000 n 
+0000001521 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1676
+%%EOF

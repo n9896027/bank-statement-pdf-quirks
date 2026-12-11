@@ -1,0 +1,23 @@
+{
+  "id": "04-trailing-minus-signs",
+  "title": "Synthetic Case 04 - Trailing Minus Signs & Parenthesized Negatives",
+  "bank_style": "Legacy Core Mainframe (US Bank / Citizens hybrid)",
+  "account_id": "SYN-US-0004",
+  "account_type": "CHECKING",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-04-01",
+  "period_end": "2026-04-30",
+  "opening_minor": 500000,
+  "deposits_minor": 325000,
+  "withdrawals_minor": 246500,
+  "closing_minor": 578500,
+  "transaction_count": 4,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "trailing_minus",
+    "parentheses_negative"
+  ],
+  "synthetic_only": true
+}

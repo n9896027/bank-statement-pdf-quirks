@@ -1,0 +1,23 @@
+{
+  "id": "12-credit-card-inverted-polarity",
+  "title": "Synthetic Case 12 - Corporate Credit Card Inverted Sign Polarity",
+  "bank_style": "US Corporate Charge Card (Amex / Spark / Brex Card)",
+  "account_id": "SYN-CC-0012",
+  "account_type": "CREDITCARD",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-12-01",
+  "period_end": "2026-12-31",
+  "opening_minor": -145000,
+  "deposits_minor": 148500,
+  "withdrawals_minor": 122540,
+  "closing_minor": -119040,
+  "transaction_count": 5,
+  "page_count": 1,
+  "statement_sign_inverted": true,
+  "quirks_tested": [
+    "credit_card_inverted",
+    "cardmember_subtotals"
+  ],
+  "synthetic_only": true
+}

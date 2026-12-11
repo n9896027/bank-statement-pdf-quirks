@@ -1,0 +1,129 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 1370 >>
+stream
+BT
+/F2 11 Tf
+1 0 0 1 42 740 Tm
+(MERIDIAN COMMERCIAL BANK UK - SYNTHETIC GBP LEDGER) Tj
+/F1 9 Tf
+1 0 0 1 42 724 Tm
+(Period: 01 Mar 2026 to 31 Mar 2026 | Sort Code: 00-00-00 | Acct: 00000003) Tj
+/F2 9 Tf
+1 0 0 1 42 700 Tm
+(Date) Tj
+/F2 9 Tf
+1 0 0 1 105 700 Tm
+(Description) Tj
+/F2 9 Tf
+1 0 0 1 345 700 Tm
+(Paid Out) Tj
+/F2 9 Tf
+1 0 0 1 425 700 Tm
+(Paid In) Tj
+/F2 9 Tf
+1 0 0 1 505 700 Tm
+(Balance) Tj
+/F1 9 Tf
+1 0 0 1 42 682 Tm
+(01 Mar) Tj
+/F1 9 Tf
+1 0 0 1 105 682 Tm
+(OPENING BALANCE) Tj
+/F1 9 Tf
+1 0 0 1 505 682 Tm
+(9,200.45) Tj
+/F1 9 Tf
+1 0 0 1 42 664 Tm
+(04 Mar) Tj
+/F1 9 Tf
+1 0 0 1 105 664 Tm
+(FASTER PMT CLIENT ALPHA LTD) Tj
+/F1 9 Tf
+1 0 0 1 425 664 Tm
+(4,500.00) Tj
+/F1 9 Tf
+1 0 0 1 505 664 Tm
+(13,700.45) Tj
+/F1 9 Tf
+1 0 0 1 42 646 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 105 646 Tm
+(DD CLOUDFLARE LONDON) Tj
+/F1 9 Tf
+1 0 0 1 345 646 Tm
+(185.20) Tj
+/F1 9 Tf
+1 0 0 1 505 646 Tm
+(13,515.25) Tj
+/F1 9 Tf
+1 0 0 1 42 628 Tm
+(12 Mar) Tj
+/F1 9 Tf
+1 0 0 1 105 628 Tm
+(BP LEGAL COUNSEL LLP) Tj
+/F1 9 Tf
+1 0 0 1 345 628 Tm
+(1,250.00) Tj
+/F1 9 Tf
+1 0 0 1 505 628 Tm
+(12,265.25) Tj
+/F1 9 Tf
+1 0 0 1 42 610 Tm
+(25 Mar) Tj
+/F1 9 Tf
+1 0 0 1 105 610 Tm
+(CR VAT REFUND HMRC) Tj
+/F1 9 Tf
+1 0 0 1 425 610 Tm
+(640.75) Tj
+/F1 9 Tf
+1 0 0 1 505 610 Tm
+(12,906.00) Tj
+/F1 9 Tf
+1 0 0 1 42 588 Tm
+(31 Mar) Tj
+/F2 9 Tf
+1 0 0 1 105 588 Tm
+(CLOSING BALANCE) Tj
+/F2 9 Tf
+1 0 0 1 505 588 Tm
+(12,906.00) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 03 - Dual Debit/Credit Columns \(Coordinate-Dependent Sign\)) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001687 00000 n 
+0000001823 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1987
+%%EOF

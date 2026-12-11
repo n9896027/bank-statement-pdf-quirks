@@ -1,0 +1,23 @@
+{
+  "id": "11-fx-fee-split-subrows",
+  "title": "Synthetic Case 11 - Cross-Border FX Rate Sub-Rows & Split Fee Lines",
+  "bank_style": "Multi-Currency Fintech (Wise / Revolut style)",
+  "account_id": "SYN-EU-0011",
+  "account_type": "CHECKING",
+  "currency": "EUR",
+  "decimals": 2,
+  "period_start": "2026-11-01",
+  "period_end": "2026-11-30",
+  "opening_minor": 650000,
+  "deposits_minor": 457500,
+  "withdrawals_minor": 15290,
+  "closing_minor": 1092210,
+  "transaction_count": 4,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "fx_subrow",
+    "pending_section_trap"
+  ],
+  "synthetic_only": true
+}

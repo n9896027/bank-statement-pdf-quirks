@@ -1,0 +1,23 @@
+{
+  "id": "05-multiline-ach-swift-memos",
+  "title": "Synthetic Case 05 - Multi-Line ACH/SWIFT Memos With Embedded Dates",
+  "bank_style": "Commercial Treasury Wire/ACH",
+  "account_id": "SYN-US-0005",
+  "account_type": "CHECKING",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-05-01",
+  "period_end": "2026-05-31",
+  "opening_minor": 4100000,
+  "deposits_minor": 1450000,
+  "withdrawals_minor": 1303550,
+  "closing_minor": 4246450,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "multiline_memo",
+    "embedded_memo_dates"
+  ],
+  "synthetic_only": true
+}

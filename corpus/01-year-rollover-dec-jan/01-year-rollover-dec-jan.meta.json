@@ -1,0 +1,23 @@
+{
+  "id": "01-year-rollover-dec-jan",
+  "title": "Synthetic Case 01 - Year-Rollover Dec-to-Jan (MM/DD Omitted Year)",
+  "bank_style": "US Business Checking (Chase-style)",
+  "account_id": "SYN-US-0001",
+  "account_type": "CHECKING",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2025-12-16",
+  "period_end": "2026-01-15",
+  "opening_minor": 1500000,
+  "deposits_minor": 1315050,
+  "withdrawals_minor": 457100,
+  "closing_minor": 2357950,
+  "transaction_count": 4,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "year_rollover",
+    "unsigned_sections"
+  ],
+  "synthetic_only": true
+}

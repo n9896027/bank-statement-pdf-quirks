@@ -1,0 +1,75 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 1090 >>
+stream
+BT
+/F2 10 Tf
+1 0 0 1 42 740 Tm
+(RHEINLAND FIRMENBANK DE - KONTOAUSZUG \(SYNTHETIC DATEV\)) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(IBAN: DE00000000000000000009 | Zeitraum: 01.09.2026 - 30.09.2026 | EUR) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(Alter Kontostand am 01.09.2026:                            14.250,75 H) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 684 Tm
+(BUCHUNG    WERT       VERWENDUNGSZWECK                      BETRAG S/H) Tj
+/F1 9 Tf
+1 0 0 1 42 670 Tm
+(02.09.2026 02.09.2026 SEPA-UEBERWEISUNG KUNDE BERLIN GMBH  4.850,25 H) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(                      RE-2026-88) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+(11.09.2026 11.09.2026 SEPA-LASTSCHRIFT HETZNER ONLINE GMBH 1.250,50 S) Tj
+/F1 9 Tf
+1 0 0 1 42 628 Tm
+(21.09.2026 21.09.2026 FINANZAMT UMSATZSTEUER VORAUSZAHLUNG 2.100,00 S) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 600 Tm
+(Neuer Kontostand am 30.09.2026:                            15.750,50 H) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 09 - European DATEV Decimal Comma & Soll/Haben Polarity) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001407 00000 n 
+0000001543 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1702
+%%EOF

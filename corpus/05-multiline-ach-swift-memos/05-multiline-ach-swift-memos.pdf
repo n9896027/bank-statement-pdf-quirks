@@ -1,0 +1,84 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 1167 >>
+stream
+BT
+/F2 11 Tf
+1 0 0 1 42 740 Tm
+(CONTINENTAL TREASURY BANK - SYNTHETIC COMMERCIAL LEDGER) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(Period: 05/01/2026 - 05/31/2026 | Account: XXXX-0005) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(Opening Balance: 41,000.00 | Closing Balance: 42,464.50) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 684 Tm
+(DATE        DESCRIPTION                                     AMOUNT) Tj
+/F1 9 Tf
+1 0 0 1 42 670 Tm
+(05/04/2026  FEDWIRE CREDIT ORIG: HELIOS SUPPLY AG        14,500.00) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(            REF 20260503-8821) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+(            VALUE 05/03/2026) Tj
+/F1 9 Tf
+1 0 0 1 42 628 Tm
+(05/11/2026  ACH DEBIT ORIG CO NAME: VANGUARD PAYROLL     -9,825.50) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+(            CO ENTRY DESCR: PAYROLL) Tj
+/F1 9 Tf
+1 0 0 1 42 600 Tm
+(            EFF DATE 05/10/2026) Tj
+/F1 9 Tf
+1 0 0 1 42 586 Tm
+(            TRACE 091000019283746) Tj
+/F1 9 Tf
+1 0 0 1 42 572 Tm
+(05/19/2026  SWIFT OUTBOUND BENEFICIARY: NORDIC DESIGN    -3,210.00) Tj
+/F1 9 Tf
+1 0 0 1 42 558 Tm
+(            GMBH INV 05/15/2026 FEE INCLUDED) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 05 - Multi-Line ACH/SWIFT Memos With Embedded Dates) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001484 00000 n 
+0000001620 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1775
+%%EOF

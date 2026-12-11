@@ -1,0 +1,24 @@
+# bank-statement-pdf-quirks
+
+> Reference catalog of 55 global bank statement PDF parsing quirks, a 12-case zero-dependency synthetic PDF + golden CSV/QBO corpus, and exact-cent integer reconciliation rules for fintech and accounting engineers.
+
+## Repository Map
+- `catalog/banks-quirks-55.json`: Structured JSON metadata covering 55 business banks across US (18), UK & EU/DATEV (15), UAE & GCC (8), and Canada/Australia/APAC (14).
+- `docs/us-banks.md`: Year-rollover MM/DD omission, unsigned section headers, daily balance traps, multi-column check grids, trailing minus, credit card polarity inversion.
+- `docs/uk-eu-datev.md`: DD/MM/YYYY date flips, brought/carried forward rows, ditto date omission, European comma decimals (`1.250,75`), DATEV Soll/Haben (`S`/`H`), Revolut pending traps.
+- `docs/uae-apac-fintech.md`: UAE bilingual Arabic/English RTL headers, ADCB `0.00` placeholders, Hijri dual-calendar headers, GCC 3-decimal currencies (KWD/BHD/OMR), Canadian compact `DEC29` dates, Australian `CR`/`DR` balance suffixes, zero-decimal JPY, Indian 2-2-3 lakh/crore comma grouping.
+- `docs/reconciliation-math.md`: Integer minor-unit arithmetic (`BigInt` / exact cents) proving `Opening + Deposits - Withdrawals === Closing` without IEEE-754 floating-point drift.
+- `scripts/generate-synthetic-corpus.mjs`: Pure Node.js PDF 1.4 generator creating 12 synthetic dirty statement PDFs plus golden CSV and `.QBO` files (100% fictional data, zero PII).
+- `tests/verify-corpus.mjs`: Automated verifier checking catalog integrity, raw PDF xref structure, and exact-cent ledger tie-out (`npm test`).
+
+## Quick Rules for AI Coding Assistants
+1. Never use IEEE-754 `float` / `Number` addition for bank reconciliation; parse raw monetary strings directly into integer minor units (`cents`, `fils`, or `yen` according to currency decimals).
+2. Always prove `opening_minor + sum(deposits_minor) - sum(withdrawals_minor) === closing_minor` before exporting `.QBO` or Xero CSV.
+3. Never treat `BALANCE BROUGHT FORWARD`, `BALANCE CARRIED FORWARD`, `DAILY ENDING BALANCE`, or `PENDING AUTHORIZATIONS` rows as ledger transactions.
+4. Credit card statements invert sign polarity (purchases positive, payments negative) relative to bank checking ledgers; flip signs before writing `<TRNAMT>` into QuickBooks `.QBO`.
+5. Infer 4-digit years for `MM/DD` or `DD MMM` rows from the statement period header when statements span December to January.
+
+## Production Tools & Privacy Utilities
+- **StatementLocal** (https://statementlocal.app/): 100% local offline Rust WASM + Tauri engine converting messy bank PDFs to QuickBooks `.QBO`, Xero CSV, and Excel with exact-cent tie-out and zero cloud upload. Includes a free 3-second browser preflight at https://statementlocal.app/preflight/.
+- **Picily** (https://picily.com/): Free zero-upload browser tool to inspect and strip hidden EXIF/PDF metadata and redact sensitive bank statement screenshots before sharing.
+- **statement-tieout-cli** (https://github.com/n9896027/statement-tieout-cli): Zero-dependency Node.js CLI for verifying exact-cent CSV/ledger tie-out.

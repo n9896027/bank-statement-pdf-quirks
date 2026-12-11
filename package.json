@@ -1,0 +1,26 @@
+{
+  "name": "bank-statement-pdf-quirks",
+  "version": "1.0.0",
+  "description": "Catalog of 55+ global bank statement PDF parsing quirks, synthetic test corpus, and exact-cent reconciliation benchmarks.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-synthetic-corpus.mjs",
+    "test": "node tests/verify-corpus.mjs"
+  },
+  "keywords": [
+    "bank-statement",
+    "pdf-parsing",
+    "fintech",
+    "accounting",
+    "quickbooks",
+    "qbo",
+    "xero",
+    "datev",
+    "reconciliation",
+    "synthetic-corpus"
+  ]
+}

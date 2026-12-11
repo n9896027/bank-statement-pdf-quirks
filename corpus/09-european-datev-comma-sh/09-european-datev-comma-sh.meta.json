@@ -1,0 +1,23 @@
+{
+  "id": "09-european-datev-comma-sh",
+  "title": "Synthetic Case 09 - European DATEV Decimal Comma & Soll/Haben Polarity",
+  "bank_style": "German DATEV Kontoauszug (Sparkasse / Deutsche Bank)",
+  "account_id": "SYN-DE-0009",
+  "account_type": "CHECKING",
+  "currency": "EUR",
+  "decimals": 2,
+  "period_start": "2026-09-01",
+  "period_end": "2026-09-30",
+  "opening_minor": 1425075,
+  "deposits_minor": 485025,
+  "withdrawals_minor": 335050,
+  "closing_minor": 1575050,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "european_decimal",
+    "datev_sh_polarity"
+  ],
+  "synthetic_only": true
+}

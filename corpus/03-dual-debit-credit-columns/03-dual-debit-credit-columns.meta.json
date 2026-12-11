@@ -1,0 +1,23 @@
+{
+  "id": "03-dual-debit-credit-columns",
+  "title": "Synthetic Case 03 - Dual Debit/Credit Columns (Coordinate-Dependent Sign)",
+  "bank_style": "UK/CA Dual-Column Checking",
+  "account_id": "SYN-UK-0003",
+  "account_type": "CHECKING",
+  "currency": "GBP",
+  "decimals": 2,
+  "period_start": "2026-03-01",
+  "period_end": "2026-03-31",
+  "opening_minor": 920045,
+  "deposits_minor": 514075,
+  "withdrawals_minor": 143520,
+  "closing_minor": 1290600,
+  "transaction_count": 4,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "dual_columns",
+    "ditto_date_omission"
+  ],
+  "synthetic_only": true
+}

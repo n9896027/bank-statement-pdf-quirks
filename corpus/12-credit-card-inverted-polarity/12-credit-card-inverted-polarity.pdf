@@ -1,0 +1,84 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 1334 >>
+stream
+BT
+/F2 10 Tf
+1 0 0 1 42 740 Tm
+(SUMMIT CORPORATE CARD - SYNTHETIC STATEMENT \(INVERTED SIGN\)) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(Card Ending: 0012 | Cycle: 12/01/2026 - 12/31/2026 | Currency: USD) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(Previous Balance Due: $1,450.00   New Balance Due: $1,190.40) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(\(Note: Card statements print purchases as positive and payments as negative.\)) Tj
+/F1 9 Tf
+1 0 0 1 42 684 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 670 Tm
+(TRANS DATE  POST DATE  DESCRIPTION                              AMOUNT) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(12/02/26    12/02/26   AUTOPAY PAYMENT - THANK YOU           -1,450.00) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+() Tj
+/F2 9 Tf
+1 0 0 1 42 628 Tm
+(CARDMEMBER: ALEX RIVERA \(CARD 0012\)) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+(12/06/26    12/07/26   DELTA AIR LINES TICKET 006-SYN-991       685.40) Tj
+/F1 9 Tf
+1 0 0 1 42 600 Tm
+(12/14/26    12/14/26   ANTHROPIC API CONSOLE USAGE              420.00) Tj
+/F1 9 Tf
+1 0 0 1 42 586 Tm
+(12/19/26    12/20/26   DELTA BAGGAGE FEE REFUND                 -35.00) Tj
+/F1 9 Tf
+1 0 0 1 42 572 Tm
+(12/23/26    12/23/26   VERCEL PRO TEAM SUBSCRIPTION             120.00) Tj
+/F1 9 Tf
+1 0 0 1 42 558 Tm
+(Total for ALEX RIVERA                                         1,190.40) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 12 - Corporate Credit Card Inverted Sign Polarity) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001651 00000 n 
+0000001787 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1940
+%%EOF

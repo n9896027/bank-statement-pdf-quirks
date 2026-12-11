@@ -1,0 +1,24 @@
+{
+  "id": "06-uae-bilingual-mixed-headers",
+  "title": "Synthetic Case 06 - UAE Bilingual Mixed Headers & Zero Placeholders",
+  "bank_style": "UAE Corporate Banking (ENBD / ADCB hybrid)",
+  "account_id": "SYN-AE-0006",
+  "account_type": "CHECKING",
+  "currency": "AED",
+  "decimals": 2,
+  "period_start": "2026-06-01",
+  "period_end": "2026-06-30",
+  "opening_minor": 8500000,
+  "deposits_minor": 2400000,
+  "withdrawals_minor": 3336100,
+  "closing_minor": 7563900,
+  "transaction_count": 4,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "rtl_mixed_headers",
+    "zero_placeholder_trap",
+    "dual_columns"
+  ],
+  "synthetic_only": true
+}

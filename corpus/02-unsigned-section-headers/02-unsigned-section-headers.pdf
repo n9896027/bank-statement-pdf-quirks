@@ -1,0 +1,93 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 1398 >>
+stream
+BT
+/F2 11 Tf
+1 0 0 1 42 740 Tm
+(APEX HARBOR BANK - BUSINESS ADVANTAGE \(SYNTHETIC\)) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(Statement Period: 02/01/2026 - 02/28/2026 | Account: XXXX-0002) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(Beginning balance on February 1, 2026: 28,450.10) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(Ending balance on February 28, 2026:   33,676.00) Tj
+/F1 9 Tf
+1 0 0 1 42 684 Tm
+(========================================================================) Tj
+/F2 9 Tf
+1 0 0 1 42 670 Tm
+(Deposits and other credits) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(02/03/26  MERCHANT BATCH DEPOSIT 4401                        6,120.00) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+(02/11/26  CUSTOMER ACH REMITTANCE INV-221                    3,340.90) Tj
+/F1 9 Tf
+1 0 0 1 42 628 Tm
+(Total deposits and other credits                             9,460.90) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+() Tj
+/F2 9 Tf
+1 0 0 1 42 600 Tm
+(Withdrawals and other debits) Tj
+/F1 9 Tf
+1 0 0 1 42 586 Tm
+(02/14/26  OFFICE LEASE COMMERCIAL PMT                        4,200.00) Tj
+/F1 9 Tf
+1 0 0 1 42 572 Tm
+(Total withdrawals and other debits                           4,200.00) Tj
+/F1 9 Tf
+1 0 0 1 42 558 Tm
+() Tj
+/F2 9 Tf
+1 0 0 1 42 544 Tm
+(Service fees) Tj
+/F1 9 Tf
+1 0 0 1 42 530 Tm
+(02/22/26  MONTHLY TREASURY SERVICE FEE                          35.00) Tj
+/F1 9 Tf
+1 0 0 1 42 516 Tm
+(Total service fees                                              35.00) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 02 - Unsigned Section Headers \(Deposits vs Withdrawals\)) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001715 00000 n 
+0000001851 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+2012
+%%EOF

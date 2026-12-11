@@ -1,0 +1,141 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 942 >>
+stream
+BT
+/F2 10 Tf
+1 0 0 1 42 740 Tm
+(STRAITS CORPORATE BANK SG - SYNTHETIC STATEMENT \(PAGE 1 OF 3\)) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(Account: SG-000-0010 | Currency: SGD | Period: 01 Oct 2026 - 31 Oct 2026) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(DATE        DESCRIPTION                             AMOUNT      BALANCE) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 684 Tm
+(01 Oct 2026 OPENING BALANCE                                   30,000.00) Tj
+/F1 9 Tf
+1 0 0 1 42 670 Tm
+(02 Oct 2026 FAST CREDIT LION CITY LOGISTICS       7,500.00    37,500.00) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(08 Oct 2026 GIRO DEBIT SINGTEL BUSINESS            -420.00    37,080.00) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 628 Tm
+(Notice: Report discrepancies within 14 days. Minimum fee SGD 10.00 applies.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 838 >>
+stream
+BT
+/F2 10 Tf
+1 0 0 1 42 740 Tm
+(STRAITS CORPORATE BANK SG - SYNTHETIC STATEMENT \(PAGE 2 OF 3\)) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(Account: SG-000-0010 | Currency: SGD | Period: 01 Oct 2026 - 31 Oct 2026) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(DATE        DESCRIPTION                             AMOUNT      BALANCE) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 684 Tm
+(14 Oct 2026 PAYNOW CORPORATE SUPPLIER ONE        -2,380.50    34,699.50) Tj
+/F1 9 Tf
+1 0 0 1 42 670 Tm
+(21 Oct 2026 FAST CREDIT MARINA VENTURES           4,100.50    38,800.00) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+(Notice: Report discrepancies within 14 days. Minimum fee SGD 10.00 applies.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 838 >>
+stream
+BT
+/F2 10 Tf
+1 0 0 1 42 740 Tm
+(STRAITS CORPORATE BANK SG - SYNTHETIC STATEMENT \(PAGE 3 OF 3\)) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(Account: SG-000-0010 | Currency: SGD | Period: 01 Oct 2026 - 31 Oct 2026) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(DATE        DESCRIPTION                             AMOUNT      BALANCE) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 684 Tm
+(28 Oct 2026 GIRO DEBIT CPF BOARD CONTRIBUTION    -6,150.00    32,650.00) Tj
+/F1 9 Tf
+1 0 0 1 42 670 Tm
+(31 Oct 2026 CLOSING BALANCE                                   32,650.00) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+(Notice: Report discrepancies within 14 days. Minimum fee SGD 10.00 applies.) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Title (Synthetic Case 10 - 3-Page Repeated Headers, Footers & Disclaimer Noise) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000138 00000 n 
+0000000206 00000 n 
+0000000279 00000 n 
+0000001271 00000 n 
+0000001407 00000 n 
+0000002295 00000 n 
+0000002431 00000 n 
+0000003319 00000 n 
+0000003456 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 11 0 R >>
+startxref
+3617
+%%EOF

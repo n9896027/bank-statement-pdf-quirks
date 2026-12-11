@@ -1,0 +1,102 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 832 >>
+stream
+BT
+/F2 10 Tf
+1 0 0 1 42 740 Tm
+(SOUTHERN CROSS BUSINESS BANK AU - PAGE 1 OF 2 \(SYNTHETIC\)) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(Period: 01 Aug 2026 - 31 Aug 2026 | Acct: XXXX-0008 | Currency: AUD) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(DATE     DETAILS                        DEBIT      CREDIT       BALANCE) Tj
+/F1 9 Tf
+1 0 0 1 42 684 Tm
+(01 Aug   BALANCE BROUGHT FORWARD                             18,000.00 CR) Tj
+/F1 9 Tf
+1 0 0 1 42 670 Tm
+(03 Aug   OSKO DEPOSIT SYDNEY RETAIL               5,200.00   23,200.00 CR) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(10 Aug   BPAY ATO BAS PAYMENT         3,100.50               20,099.50 CR) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+(10 Aug   BALANCE CARRIED FORWARD                             20,099.50 CR) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 832 >>
+stream
+BT
+/F2 10 Tf
+1 0 0 1 42 740 Tm
+(SOUTHERN CROSS BUSINESS BANK AU - PAGE 2 OF 2 \(SYNTHETIC\)) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(Period: 01 Aug 2026 - 31 Aug 2026 | Acct: XXXX-0008 | Currency: AUD) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(DATE     DETAILS                        DEBIT      CREDIT       BALANCE) Tj
+/F1 9 Tf
+1 0 0 1 42 684 Tm
+(11 Aug   BALANCE BROUGHT FORWARD                             20,099.50 CR) Tj
+/F1 9 Tf
+1 0 0 1 42 670 Tm
+(19 Aug   DIRECT ENTRY WAREHOUSE RENT  2,450.00               17,649.50 CR) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(26 Aug   OSKO DEPOSIT MELBOURNE CLNT              1,950.50   19,600.00 CR) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+(31 Aug   CLOSING BALANCE                                     19,600.00 CR) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Title (Synthetic Case 08 - Multi-Page Brought/Carried Forward Rows) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000131 00000 n 
+0000000199 00000 n 
+0000000272 00000 n 
+0000001154 00000 n 
+0000001290 00000 n 
+0000002172 00000 n 
+0000002308 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+2456
+%%EOF

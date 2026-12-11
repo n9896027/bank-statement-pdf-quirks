@@ -1,0 +1,24 @@
+{
+  "id": "10-multi-page-repeated-headers-footers",
+  "title": "Synthetic Case 10 - 3-Page Repeated Headers, Footers & Disclaimer Noise",
+  "bank_style": "Corporate Multi-Page Report",
+  "account_id": "SYN-SG-0010",
+  "account_type": "CHECKING",
+  "currency": "SGD",
+  "decimals": 2,
+  "period_start": "2026-10-01",
+  "period_end": "2026-10-31",
+  "opening_minor": 3000000,
+  "deposits_minor": 1160050,
+  "withdrawals_minor": 895050,
+  "closing_minor": 3265000,
+  "transaction_count": 5,
+  "page_count": 3,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "repeated_headers",
+    "multi_page",
+    "footer_disclaimer_noise"
+  ],
+  "synthetic_only": true
+}

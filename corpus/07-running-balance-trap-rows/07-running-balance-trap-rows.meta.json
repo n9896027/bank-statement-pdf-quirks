@@ -1,0 +1,23 @@
+{
+  "id": "07-running-balance-trap-rows",
+  "title": "Synthetic Case 07 - Running Balance Trap & Daily Ending Balance Table",
+  "bank_style": "US Daily-Balance Snapshot Trap",
+  "account_id": "SYN-US-0007",
+  "account_type": "CHECKING",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-07-01",
+  "period_end": "2026-07-31",
+  "opening_minor": 1200000,
+  "deposits_minor": 285000,
+  "withdrawals_minor": 214025,
+  "closing_minor": 1270975,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "balance_trap",
+    "tight_amount_balance_spacing"
+  ],
+  "synthetic_only": true
+}

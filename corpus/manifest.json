@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic_only": true,
+  "total_cases": 12,
+  "cases": [
+    {
+      "id": "01-year-rollover-dec-jan",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 4,
+      "quirks_tested": [
+        "year_rollover",
+        "unsigned_sections"
+      ],
+      "pdf": "corpus/01-year-rollover-dec-jan/01-year-rollover-dec-jan.pdf",
+      "csv": "corpus/01-year-rollover-dec-jan/01-year-rollover-dec-jan.golden.csv",
+      "qbo": "corpus/01-year-rollover-dec-jan/01-year-rollover-dec-jan.golden.qbo",
+      "meta": "corpus/01-year-rollover-dec-jan/01-year-rollover-dec-jan.meta.json"
+    },
+    {
+      "id": "02-unsigned-section-headers",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 4,
+      "quirks_tested": [
+        "unsigned_sections",
+        "subtotal_rows"
+      ],
+      "pdf": "corpus/02-unsigned-section-headers/02-unsigned-section-headers.pdf",
+      "csv": "corpus/02-unsigned-section-headers/02-unsigned-section-headers.golden.csv",
+      "qbo": "corpus/02-unsigned-section-headers/02-unsigned-section-headers.golden.qbo",
+      "meta": "corpus/02-unsigned-section-headers/02-unsigned-section-headers.meta.json"
+    },
+    {
+      "id": "03-dual-debit-credit-columns",
+      "currency": "GBP",
+      "pages": 1,
+      "transactions": 4,
+      "quirks_tested": [
+        "dual_columns",
+        "ditto_date_omission"
+      ],
+      "pdf": "corpus/03-dual-debit-credit-columns/03-dual-debit-credit-columns.pdf",
+      "csv": "corpus/03-dual-debit-credit-columns/03-dual-debit-credit-columns.golden.csv",
+      "qbo": "corpus/03-dual-debit-credit-columns/03-dual-debit-credit-columns.golden.qbo",
+      "meta": "corpus/03-dual-debit-credit-columns/03-dual-debit-credit-columns.meta.json"
+    },
+    {
+      "id": "04-trailing-minus-signs",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 4,
+      "quirks_tested": [
+        "trailing_minus",
+        "parentheses_negative"
+      ],
+      "pdf": "corpus/04-trailing-minus-signs/04-trailing-minus-signs.pdf",
+      "csv": "corpus/04-trailing-minus-signs/04-trailing-minus-signs.golden.csv",
+      "qbo": "corpus/04-trailing-minus-signs/04-trailing-minus-signs.golden.qbo",
+      "meta": "corpus/04-trailing-minus-signs/04-trailing-minus-signs.meta.json"
+    },
+    {
+      "id": "05-multiline-ach-swift-memos",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "multiline_memo",
+        "embedded_memo_dates"
+      ],
+      "pdf": "corpus/05-multiline-ach-swift-memos/05-multiline-ach-swift-memos.pdf",
+      "csv": "corpus/05-multiline-ach-swift-memos/05-multiline-ach-swift-memos.golden.csv",
+      "qbo": "corpus/05-multiline-ach-swift-memos/05-multiline-ach-swift-memos.golden.qbo",
+      "meta": "corpus/05-multiline-ach-swift-memos/05-multiline-ach-swift-memos.meta.json"
+    },
+    {
+      "id": "06-uae-bilingual-mixed-headers",
+      "currency": "AED",
+      "pages": 1,
+      "transactions": 4,
+      "quirks_tested": [
+        "rtl_mixed_headers",
+        "zero_placeholder_trap",
+        "dual_columns"
+      ],
+      "pdf": "corpus/06-uae-bilingual-mixed-headers/06-uae-bilingual-mixed-headers.pdf",
+      "csv": "corpus/06-uae-bilingual-mixed-headers/06-uae-bilingual-mixed-headers.golden.csv",
+      "qbo": "corpus/06-uae-bilingual-mixed-headers/06-uae-bilingual-mixed-headers.golden.qbo",
+      "meta": "corpus/06-uae-bilingual-mixed-headers/06-uae-bilingual-mixed-headers.meta.json"
+    },
+    {
+      "id": "07-running-balance-trap-rows",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "balance_trap",
+        "tight_amount_balance_spacing"
+      ],
+      "pdf": "corpus/07-running-balance-trap-rows/07-running-balance-trap-rows.pdf",
+      "csv": "corpus/07-running-balance-trap-rows/07-running-balance-trap-rows.golden.csv",
+      "qbo": "corpus/07-running-balance-trap-rows/07-running-balance-trap-rows.golden.qbo",
+      "meta": "corpus/07-running-balance-trap-rows/07-running-balance-trap-rows.meta.json"
+    },
+    {
+      "id": "08-brought-carried-forward-rows",
+      "currency": "AUD",
+      "pages": 2,
+      "transactions": 4,
+      "quirks_tested": [
+        "carried_forward",
+        "cr_dr_balance_suffix",
+        "multi_page"
+      ],
+      "pdf": "corpus/08-brought-carried-forward-rows/08-brought-carried-forward-rows.pdf",
+      "csv": "corpus/08-brought-carried-forward-rows/08-brought-carried-forward-rows.golden.csv",
+      "qbo": "corpus/08-brought-carried-forward-rows/08-brought-carried-forward-rows.golden.qbo",
+      "meta": "corpus/08-brought-carried-forward-rows/08-brought-carried-forward-rows.meta.json"
+    },
+    {
+      "id": "09-european-datev-comma-sh",
+      "currency": "EUR",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "european_decimal",
+        "datev_sh_polarity"
+      ],
+      "pdf": "corpus/09-european-datev-comma-sh/09-european-datev-comma-sh.pdf",
+      "csv": "corpus/09-european-datev-comma-sh/09-european-datev-comma-sh.golden.csv",
+      "qbo": "corpus/09-european-datev-comma-sh/09-european-datev-comma-sh.golden.qbo",
+      "meta": "corpus/09-european-datev-comma-sh/09-european-datev-comma-sh.meta.json"
+    },
+    {
+      "id": "10-multi-page-repeated-headers-footers",
+      "currency": "SGD",
+      "pages": 3,
+      "transactions": 5,
+      "quirks_tested": [
+        "repeated_headers",
+        "multi_page",
+        "footer_disclaimer_noise"
+      ],
+      "pdf": "corpus/10-multi-page-repeated-headers-footers/10-multi-page-repeated-headers-footers.pdf",
+      "csv": "corpus/10-multi-page-repeated-headers-footers/10-multi-page-repeated-headers-footers.golden.csv",
+      "qbo": "corpus/10-multi-page-repeated-headers-footers/10-multi-page-repeated-headers-footers.golden.qbo",
+      "meta": "corpus/10-multi-page-repeated-headers-footers/10-multi-page-repeated-headers-footers.meta.json"
+    },
+    {
+      "id": "11-fx-fee-split-subrows",
+      "currency": "EUR",
+      "pages": 1,
+      "transactions": 4,
+      "quirks_tested": [
+        "fx_subrow",
+        "pending_section_trap"
+      ],
+      "pdf": "corpus/11-fx-fee-split-subrows/11-fx-fee-split-subrows.pdf",
+      "csv": "corpus/11-fx-fee-split-subrows/11-fx-fee-split-subrows.golden.csv",
+      "qbo": "corpus/11-fx-fee-split-subrows/11-fx-fee-split-subrows.golden.qbo",
+      "meta": "corpus/11-fx-fee-split-subrows/11-fx-fee-split-subrows.meta.json"
+    },
+    {
+      "id": "12-credit-card-inverted-polarity",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 5,
+      "quirks_tested": [
+        "credit_card_inverted",
+        "cardmember_subtotals"
+      ],
+      "pdf": "corpus/12-credit-card-inverted-polarity/12-credit-card-inverted-polarity.pdf",
+      "csv": "corpus/12-credit-card-inverted-polarity/12-credit-card-inverted-polarity.golden.csv",
+      "qbo": "corpus/12-credit-card-inverted-polarity/12-credit-card-inverted-polarity.golden.qbo",
+      "meta": "corpus/12-credit-card-inverted-polarity/12-credit-card-inverted-polarity.meta.json"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 1033 >>
+stream
+BT
+/F2 11 Tf
+1 0 0 1 42 740 Tm
+(PACIFIC COMMERCE BANK - SYNTHETIC LEDGER) Tj
+/F1 9 Tf
+1 0 0 1 42 726 Tm
+(Period: 07/01/2026 - 07/31/2026 | Acct: XXXX-0007) Tj
+/F1 9 Tf
+1 0 0 1 42 712 Tm
+(Beginning Balance: 12,000.00 | Ending Balance: 12,709.75) Tj
+/F1 9 Tf
+1 0 0 1 42 698 Tm
+(------------------------------------------------------------------------) Tj
+/F1 9 Tf
+1 0 0 1 42 684 Tm
+(DATE       DESCRIPTION                            AMOUNT     BALANCE) Tj
+/F1 9 Tf
+1 0 0 1 42 670 Tm
+(07/05/2026 SHOPIFY PAYOUT #7721                  2,850.00   14,850.00) Tj
+/F1 9 Tf
+1 0 0 1 42 656 Tm
+(07/12/2026 UPS FREIGHT SHIPPING                   -640.25   14,209.75) Tj
+/F1 9 Tf
+1 0 0 1 42 642 Tm
+(07/20/2026 META ADS BILLING                     -1,500.00   12,709.75) Tj
+/F1 9 Tf
+1 0 0 1 42 628 Tm
+() Tj
+/F2 9 Tf
+1 0 0 1 42 614 Tm
+(DAILY ENDING BALANCE SUMMARY \(DO NOT IMPORT AS TRANSACTIONS\)) Tj
+/F1 9 Tf
+1 0 0 1 42 600 Tm
+(07/05  14,850.00      07/12  14,209.75      07/20  12,709.75) Tj
+/F1 9 Tf
+1 0 0 1 42 586 Tm
+(07/31  12,709.75) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 07 - Running Balance Trap & Daily Ending Balance Table) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001350 00000 n 
+0000001486 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1644
+%%EOF
