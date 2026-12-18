@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank statement tie-out, in integer cents</title>
+<meta name="description" content="Check opening + deposits − withdrawals against the closing balance in integer minor units. Twelve synthetic fixtures included. Nothing is uploaded.">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font: 16px/1.45 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; background: #f3f0e8; color: #1c1915; }
+  main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  h1 { font-size: 1.75rem; line-height: 1.15; margin: 0 0 0.6rem; }
+  p { margin: 0.6rem 0; }
+  form { display: grid; gap: 0.75rem; margin: 1.25rem 0; }
+  label { display: grid; gap: 0.25rem; font-size: 0.92rem; }
+  input, select, button { font: inherit; color: inherit; }
+  input, select { background: #fffdf8; border: 1px solid #8a8175; border-radius: 2px; padding: 0.45rem 0.5rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  button { background: #1f4d3a; color: #f3f0e8; border: 0; border-radius: 2px; padding: 0.55rem 0.8rem; cursor: pointer; }
+  button:focus, input:focus, select:focus { outline: 2px solid #1f4d3a; outline-offset: 2px; }
+  #out { background: #fffdf8; border: 1px solid #8a8175; padding: 0.9rem 1rem; min-height: 4.5rem; }
+  #out.bad { border-color: #8a2a1a; }
+  #out.ok { border-color: #1f4d3a; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; }
+  footer { margin-top: 1.5rem; font-size: 0.92rem; }
+  a { color: #1f4d3a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bank statement tie-out, in integer cents</h1>
+  <p>Type the four totals printed on a statement. This page converts each amount to an integer in minor units and checks one identity:</p>
+  <p><code>opening + deposits − withdrawals = closing</code></p>
+  <p>The twelve presets are synthetic fixtures from the bank-statement PDF corpus. Account numbers in that corpus are fictional. This page does not read a PDF, and it does not send the numbers anywhere.</p>
+
+  <form id="form">
+    <label>Fixture
+      <select id="fixture"></select>
+    </label>
+    <div class="row">
+      <label>Decimals
+        <input id="decimals" inputmode="numeric" value="2">
+      </label>
+      <label>Grouping
+        <select id="grouping">
+          <option value="us" selected>1,234.56</option>
+          <option value="eu">1.234,56</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>Opening
+        <input id="opening" autocomplete="off" value="15,000.00">
+      </label>
+      <label>Deposits
+        <input id="deposits" autocomplete="off" value="13,150.50">
+      </label>
+    </div>
+    <div class="row">
+      <label>Withdrawals
+        <input id="withdrawals" autocomplete="off" value="4,571.00">
+      </label>
+      <label>Closing
+        <input id="closing" autocomplete="off" value="23,579.50">
+      </label>
+    </div>
+    <button type="submit">Check the identity</button>
+  </form>
+
+  <div id="out" role="status"></div>
+
+  <footer>
+    <p id="self"></p>
+    <p>Metadata on the PDF itself (author, XMP, earlier <code>%%EOF</code> revisions) is a separate check: <a href="https://picily.com/tools/pdf-bank-statement-inspector/">Picily PDF inspector</a>. It does not export QBO.</p>
+    <p>Regenerate the fixtures and re-check every golden CSV with <code>npm test</code> in <a href="https://github.com/n9896027/bank-statement-pdf-quirks">bank-statement-pdf-quirks</a>.</p>
+  </footer>
+</main>
+<script>
+var CASES = [
+  ["01-year-rollover-dec-jan", "USD", 2, false, 1500000, 1315050, 457100, 2357950],
+  ["02-unsigned-section-headers", "USD", 2, false, 2845010, 946090, 423500, 3367600],
+  ["03-dual-debit-credit-columns", "GBP", 2, false, 920045, 514075, 143520, 1290600],
+  ["04-trailing-minus-signs", "USD", 2, false, 500000, 325000, 246500, 578500],
+  ["05-multiline-ach-swift-memos", "USD", 2, false, 4100000, 1450000, 1303550, 4246450],
+  ["06-uae-bilingual-mixed-headers", "AED", 2, false, 8500000, 2400000, 3336100, 7563900],
+  ["07-running-balance-trap-rows", "USD", 2, false, 1200000, 285000, 214025, 1270975],
+  ["08-brought-carried-forward-rows", "AUD", 2, false, 1800000, 715050, 555050, 1960000],
+  ["09-european-datev-comma-sh", "EUR", 2, true, 1425075, 485025, 335050, 1575050],
+  ["10-multi-page-repeated-headers-footers", "SGD", 2, false, 3000000, 1160050, 895050, 3265000],
+  ["11-fx-fee-split-subrows", "EUR", 2, false, 650000, 457500, 15290, 1092210],
+  ["12-credit-card-inverted-polarity", "USD", 2, false, -145000, 148500, 122540, -119040]
+];
+
+function toMinor(raw, decimals, european) {
+  var s = String(raw).trim().replace(/[\s\u00a0]/g, "");
+  if (!s) throw new Error("Enter an amount.");
+  var sign = 1;
+  if (s.charAt(0) === "(" && s.charAt(s.length - 1) === ")") {
+    sign = -1;
+    s = s.slice(1, -1);
+  }
+  if (s.charAt(s.length - 1) === "-") {
+    sign = -1;
+    s = s.slice(0, -1);
+  } else if (s.charAt(0) === "-") {
+    sign = -1;
+    s = s.slice(1);
+  } else if (s.charAt(0) === "+") {
+    s = s.slice(1);
+  }
+  if (european) s = s.replace(/\./g, "").replace(",", ".");
+  else s = s.replace(/,/g, "");
+  if (!/^\d+(\.\d+)?$/.test(s)) throw new Error("Cannot read this amount: " + raw);
+  var parts = s.split(".");
+  var whole = parts[0];
+  var frac = parts[1] || "";
+  if (frac.length > decimals) throw new Error("Too many decimal places in " + raw);
+  while (frac.length < decimals) frac += "0";
+  var scale = 10n ** BigInt(decimals);
+  var minor = BigInt(whole) * scale + BigInt(frac || "0");
+  return sign < 0 ? -minor : minor;
+}
+
+function formatMinor(minor, decimals, european) {
+  var neg = minor < 0n;
+  var v = neg ? -minor : minor;
+  var scale = 10n ** BigInt(decimals);
+  var whole = (v / scale).toString();
+  var frac = (v % scale).toString();
+  while (frac.length < decimals) frac = "0" + frac;
+  var grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, european ? "." : ",");
+  var body = decimals === 0 ? grouped : grouped + (european ? "," : ".") + frac;
+  return neg ? "-" + body : body;
+}
+
+function fill(row) {
+  document.getElementById("decimals").value = String(row[2]);
+  document.getElementById("grouping").value = row[3] ? "eu" : "us";
+  document.getElementById("opening").value = formatMinor(BigInt(row[4]), row[2], row[3]);
+  document.getElementById("deposits").value = formatMinor(BigInt(row[5]), row[2], row[3]);
+  document.getElementById("withdrawals").value = formatMinor(BigInt(row[6]), row[2], row[3]);
+  document.getElementById("closing").value = formatMinor(BigInt(row[7]), row[2], row[3]);
+}
+
+var select = document.getElementById("fixture");
+var custom = document.createElement("option");
+custom.value = "custom";
+custom.textContent = "Custom totals";
+select.appendChild(custom);
+CASES.forEach(function (row, i) {
+  var opt = document.createElement("option");
+  opt.value = String(i);
+  opt.textContent = row[0] + " (" + row[1] + ")";
+  select.appendChild(opt);
+});
+select.value = "0";
+fill(CASES[0]);
+select.addEventListener("change", function () {
+  if (select.value === "custom") return;
+  fill(CASES[Number(select.value)]);
+  run();
+});
+
+function run() {
+  var out = document.getElementById("out");
+  var decimals = Number(document.getElementById("decimals").value);
+  if (!Number.isInteger(decimals) || decimals < 0 || decimals > 6) {
+    out.className = "bad";
+    out.textContent = "Decimals must be a whole number from 0 to 6.";
+    return;
+  }
+  var european = document.getElementById("grouping").value === "eu";
+  try {
+    var opening = toMinor(document.getElementById("opening").value, decimals, european);
+    var deposits = toMinor(document.getElementById("deposits").value, decimals, european);
+    var withdrawals = toMinor(document.getElementById("withdrawals").value, decimals, european);
+    var closing = toMinor(document.getElementById("closing").value, decimals, european);
+    var delta = opening + deposits - withdrawals - closing;
+    var lines = [
+      "Opening " + opening.toString(),
+      "Deposits " + deposits.toString(),
+      "Withdrawals " + withdrawals.toString(),
+      "Closing " + closing.toString(),
+      "Residual " + delta.toString() + " minor units"
+    ];
+    if (delta === 0n) {
+      out.className = "ok";
+      lines.push("The period identity holds.");
+    } else {
+      out.className = "bad";
+      lines.push("The period identity does not hold. Do not import this statement until the residual is explained.");
+    }
+    out.innerText = lines.join("\n");
+  } catch (err) {
+    out.className = "bad";
+    out.textContent = err.message;
+  }
+}
+
+document.getElementById("form").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  document.getElementById("fixture").value = "custom";
+  run();
+});
+
+var broken = CASES.filter(function (row) {
+  return BigInt(row[4]) + BigInt(row[5]) - BigInt(row[6]) !== BigInt(row[7]);
+});
+document.getElementById("self").textContent = broken.length
+  ? "Fixture check failed on " + broken.map(function (r) { return r[0]; }).join(", ")
+  : "Fixture check: 12/12 synthetic identities hold in integer minor units.";
+run();
+</script>
+</body>
+</html>
