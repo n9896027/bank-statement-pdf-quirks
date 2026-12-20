@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f5f5ef;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main,header,footer{width:min(1160px,92%);margin:auto}
-header,footer,.flank,nav,.brand,.options{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,.flank,.brand,.options{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header{height:66px;border-bottom:1px solid #abbab1}
 .brand{font-size:15px;font-weight:650;letter-spacing:-.3px}
 .mark{width:26px;height:26px;background:repeating-linear-gradient(0deg,var(--green) 0 4px,transparent 4px 7px);border-left:7px solid var(--green)}
@@ -20,27 +20,41 @@ header{height:66px;border-bottom:1px solid #abbab1}
 h1,h2,p{margin:0}
 h1{font:normal clamp(34px,4vw,52px)/1.12 Georgia,serif;letter-spacing:-1.8px}
 h2{font-size:18px;letter-spacing:-.45px;font-weight:600}
-.intro{margin:24px 0 18px;align-items:end}
+.intro{display:grid;grid-template-columns:1fr 385px;align-items:end;gap:18px;margin:24px 0 20px}
 .intro p{margin-top:7px;color:var(--quiet)}
 button,input,select{font:inherit;color:var(--ink);border:1px solid #b9c4bc;border-radius:5px;background:var(--paper);max-width:100%;min-width:0}
 input,select{padding:8px 10px;width:100%;margin-top:5px}
 select,button{cursor:pointer}
+select{display:block;appearance:none;-webkit-appearance:none;margin:0;padding-right:34px}
+.select-field{display:block;position:relative}
+.select-field svg{width:14px;height:14px;position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--ink)}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 button{padding:7px 13px;font-size:13px;font-weight:550}
-button:hover{border-color:var(--green);background:#e5eee8}
+button:enabled:hover{border-color:var(--green);background:#e5eee8}
 :focus-visible{outline:3px solid #be7927;outline-offset:3px}
-.picker{width:min(385px,100%);font-weight:550}
-#fixture{font-size:15px;padding:11px}
-nav{justify-content:start;gap:8px;margin-bottom:22px}
-nav .tag{margin-right:10px;color:var(--quiet)}
-nav button{background:none;border-color:#cdd4cd}
-nav button span{font:12px var(--mono);margin-right:9px;color:var(--green)}
-nav button[aria-pressed=true]{border-color:var(--green);background:#e2eee6;color:var(--green)}
+.picker{font-weight:550}
+.picker .select-field{margin-top:5px}
+#fixture{font-size:15px;height:44px;padding-left:13px;border-radius:6px}
+nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-bottom:20px}
+nav .tag{color:#42534e}
+#case-index{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+nav button{display:grid;place-items:center;height:34px;padding:0;border-color:#c7d0c8;border-radius:6px;background:transparent;font:500 13px var(--mono);color:#344e45}
+#case-index button[aria-pressed=true]{border-color:var(--green);background:var(--green);color:white;font-weight:650}
+.steps{display:flex;align-items:center;gap:10px}
+.steps button{width:34px;background:var(--paper)}
+.steps svg{width:16px;height:16px}
+.steps button:disabled{opacity:.4;cursor:default}
+#position{font:500 13px var(--mono);white-space:nowrap}
 section,aside{background:var(--paper);border:1px solid var(--line);border-radius:9px;min-width:0}
 section{padding:20px 24px}
-.options{gap:9px}
-.options select,.options input{width:auto;margin:0 0 0 5px;padding:5px 7px}
-.options input{width:56px}
-#reset{padding:5px 12px}
+.options{gap:14px}
+.options label{display:flex;align-items:center;gap:7px}
+.options :is(input,select,button){height:34px;margin:0;border-radius:6px;border-color:#b9c4bc;font-size:13px}
+#decimals{width:42px;padding:0;text-align:center;appearance:textfield;-moz-appearance:textfield}
+#decimals::-webkit-inner-spin-button,#decimals::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#grouping{width:110px;padding-block:0;font-variant-numeric:tabular-nums}
+#reset{padding:0 12px}
+.options :is(input,select,button):hover{border-color:var(--green)}
 .equation{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:15px;align-items:center;margin:15px 0}
 .equation b{font:22px var(--mono);color:var(--quiet)}
 .equation label{min-width:0}
@@ -68,30 +82,71 @@ aside p{font-size:14px;color:#e2ede7}
 aside button{margin-top:17px;background:#f3f6e9}
 pre{white-space:pre-wrap;font:13px/1.65 var(--mono);margin:16px 0 0;color:#c2e8cf;border-top:1px solid #487066;padding-top:13px}
 footer{padding:14px 0 18px;border-top:1px solid var(--line)}
+@media(max-width:1050px){
+  nav{grid-template-columns:1fr auto;gap:10px}
+  #case-index{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(10,minmax(0,1fr))}
+  nav button{height:38px}
+  .steps button{width:38px}
+}
+@media(max-width:940px){
+  .intro{grid-template-columns:1fr;gap:14px}
+  .picker{width:min(100%,420px)}
+}
 @media(max-width:850px){
   header{height:auto;padding:14px 0}.lower{grid-template-columns:1fr}
   .equation{grid-template-columns:1fr 1fr;gap:12px}.equation b{display:none}
   .equation input{font-size:17px}section,aside{padding:16px}
   td:first-child,td:last-child{font-size:11px}th{letter-spacing:0}
-  nav .tag{width:100%}nav button{font-size:12px;padding:7px}
+  .options{width:100%;justify-content:start}
 }
-@media(max-width:460px){.equation{grid-template-columns:1fr}.options{gap:6px}th:first-child{width:25%}th:last-child{width:25%}}
+@media(max-width:520px){
+  .options{align-items:end;justify-content:space-between;gap:8px}
+  .options label{flex-direction:column;align-items:start;gap:4px}
+  #case-index{gap:4px}
+  #fixture{font-size:14px}
+}
+@media(max-width:360px){
+  #case-index{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:460px){.equation{grid-template-columns:1fr}th:first-child{width:25%}th:last-child{width:25%}}
 </style>
 </head>
 <body>
 <header><div class="brand"><span class="mark" aria-hidden="true"></span>Bank Statement PDF Quirks</div><span id="self" class="tag"></span></header>
 <main>
-  <div class="flank intro">
+  <div class="intro">
     <div><h1>Statement tie-out</h1><p>Edit the four totals to check the closing balance in integer minor units.</p></div>
-    <label class="picker">Synthetic statement<select id="fixture"></select></label>
+    <label class="picker">Synthetic statement
+      <span class="select-field">
+        <select id="fixture"></select>
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg>
+      </span>
+    </label>
   </div>
-  <nav aria-label="Featured cases"><span class="tag">Test cases</span></nav>
+  <nav aria-label="Test cases">
+    <span class="tag">Test cases</span>
+    <div id="case-index"></div>
+    <div class="steps">
+      <button id="prev" aria-label="Previous case" title="Previous case">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+      </button>
+      <span id="position" aria-live="polite" aria-atomic="true"></span>
+      <button id="next" aria-label="Next case" title="Next case">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+      </button>
+    </div>
+  </nav>
   <section aria-label="Reconciliation">
     <div class="flank">
       <h2 id="period"></h2>
       <div class="options">
         <label>Decimals<input type="number" min="0" max="6" id="decimals" value="2"></label>
-        <label>Format<select id="grouping"><option value="us">1,234.56</option><option value="eu">1.234,56</option></select></label>
+        <label>Format
+          <span class="select-field">
+            <select id="grouping"><option value="us">1,234.56</option><option value="eu">1.234,56</option></select>
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg>
+          </span>
+        </label>
         <button id="reset">Reset totals</button>
       </div>
     </div>
@@ -249,8 +304,13 @@ function render(i) {
     cell.textContent = (value > 0 ? "+" : "") + format(value, c.decimals, eu);
     if (value > 0) cell.className = "credit";
   }
-  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", String(b.value === selector.value)));
-  $("case").textContent = "Case " + number(i) + " / " + cases.length;
+  document.querySelectorAll("#case-index button").forEach((button, n) => {
+    button.setAttribute("aria-pressed", String(i === n));
+  });
+  $("prev").disabled = i === 0;
+  $("next").disabled = i === cases.length - 1;
+  $("position").textContent = number(i) + " / " + cases.length;
+  $("case").textContent = "Case " + $("position").textContent;
   $("title").textContent = titles[i];
   $("note").textContent = notes[i];
   action.hidden = true;
@@ -282,15 +342,15 @@ function render(i) {
 function choose(i) { duplicate = false; render(i); }
 cases.forEach((c, i) => {
   selector.add(new Option(number(i) + "   " + titles[i] + "  ·  " + c.currency, String(i)));
-  if (i < 16) return;
   const button = document.createElement("button");
-  const prefix = document.createElement("span");
-  prefix.textContent = number(i);
-  button.append(prefix, titles[i]);
-  button.value = String(i);
+  button.textContent = number(i);
+  button.title = number(i) + " · " + titles[i] + " · " + c.currency;
+  button.setAttribute("aria-label", button.title);
   button.onclick = () => choose(i);
-  document.querySelector("nav").append(button);
+  $("case-index").append(button);
 });
+$("prev").onclick = () => choose(index - 1);
+$("next").onclick = () => choose(index + 1);
 selector.onchange = () => choose(Number(selector.value));
 $("reset").onclick = () => choose(index);
 fields.forEach(field => field.oninput = run);
