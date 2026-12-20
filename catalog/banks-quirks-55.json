@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-20",
   "summary": {
     "total_banks": 55,
     "regions": {
@@ -24,7 +24,7 @@
       "balance_column_trap": "Daily Ending Balance table appears at the end of the PDF with dates and balances that mimic transaction rows",
       "multiline_wrapping_rule": "ACH Originator, Trace ID, and Ind ID wrap across 2-4 indented lines below the primary date row",
       "qbo_xero_datev_gotcha": "December-to-January statements silently roll year forward; failing to infer year from period header breaks QuickBooks QBO chronological tie-out",
-      "quirk_tags": ["year_rollover", "unsigned_sections", "multiline_memo", "balance_trap"]
+      "quirk_tags": ["year_rollover", "unsigned_sections", "multiline_memo", "balance_trap", "month_continuity", "overlap_dedup"]
     },
     {
       "id": "us-bofa-business",
@@ -159,7 +159,7 @@
       "balance_column_trap": "Summary block on page 1 repeats Ending Balance and Total Debits/Credits in tabular typography",
       "multiline_wrapping_rule": "Card memo notes, Stripe payout identifiers, and Treasury sweep descriptors wrap 2-3 lines cleanly",
       "qbo_xero_datev_gotcha": "Multi-account consolidated PDFs bundle Checking, Savings, and Treasury in one file with separate opening/closing balances per sub-account",
-      "quirk_tags": ["multiline_memo", "multi_account_pdf", "balance_trap"]
+      "quirk_tags": ["multiline_memo", "multi_account_pdf", "balance_trap", "sgml_escaping", "fitid_bounds"]
     },
     {
       "id": "us-relay-financial",
@@ -189,7 +189,7 @@
       "balance_column_trap": "Money market yield dividends post as micro-transactions alongside auto-sweep movements",
       "multiline_wrapping_rule": "Cardholder name, department tag, and merchant category wrap under merchant title",
       "qbo_xero_datev_gotcha": "Brex Card and Brex Cash PDFs share nearly identical visual headers while using opposite sign conventions",
-      "quirk_tags": ["credit_card_inverted", "multiline_memo"]
+      "quirk_tags": ["credit_card_inverted", "multiline_memo", "no_running_balance", "section_totals"]
     },
     {
       "id": "us-amex-business",
@@ -204,7 +204,7 @@
       "balance_column_trap": "Subtotals per employee cardmember appear inline between transactions",
       "multiline_wrapping_rule": "Airline ticket numbers, routing legs, and hotel folio dates add 3-5 sub-rows under travel charges",
       "qbo_xero_datev_gotcha": "Cardmember subtotal lines and negative payment polarity frequently double-count spend if not filtered out",
-      "quirk_tags": ["credit_card_inverted", "multiline_memo", "cardmember_subtotals"]
+      "quirk_tags": ["credit_card_inverted", "multiline_memo", "cardmember_subtotals", "section_totals"]
     },
     {
       "id": "us-svb-first-citizens",
@@ -294,7 +294,7 @@
       "balance_column_trap": "Start balance, Balance carried forward, and Balance brought forward rows repeat on every page break",
       "multiline_wrapping_rule": "Faster Payments reference and counterparty sort code wrap onto 2-3 lines; date is only printed on the first transaction of each day",
       "qbo_xero_datev_gotcha": "Repeated date omission on same-day rows breaks parsers expecting every transaction line to begin with a date",
-      "quirk_tags": ["year_rollover", "dual_columns", "carried_forward", "ditto_date_omission"]
+      "quirk_tags": ["year_rollover", "dual_columns", "carried_forward", "ditto_date_omission", "sort_code", "three_columns"]
     },
     {
       "id": "uk-hsbc-business",
@@ -324,7 +324,7 @@
       "balance_column_trap": "Column header repeats across pages alongside legal disclaimers",
       "multiline_wrapping_rule": "FPI/FPO reference strings wrap 2-3 lines with embedded timestamps",
       "qbo_xero_datev_gotcha": "DD/MM vs MM/DD misinterpretation swaps day and month on transactions between the 1st and 12th when numeric dates are exported",
-      "quirk_tags": ["dual_columns", "repeated_headers", "multiline_memo"]
+      "quirk_tags": ["dual_columns", "repeated_headers", "multiline_memo", "three_columns"]
     },
     {
       "id": "uk-natwest-business",
@@ -384,7 +384,7 @@
       "balance_column_trap": "End-of-day balance summary lines appear at page boundaries",
       "multiline_wrapping_rule": "Counterparty name, reference, and payment rail wrap cleanly across 2 lines",
       "qbo_xero_datev_gotcha": "Spaces (sub-accounts) generate separate statement sections within annual summary PDFs",
-      "quirk_tags": ["dual_columns", "multiline_memo", "multi_account_pdf"]
+      "quirk_tags": ["dual_columns", "multiline_memo", "multi_account_pdf", "three_columns"]
     },
     {
       "id": "eu-revolut-business",
@@ -399,7 +399,7 @@
       "balance_column_trap": "Pending transactions section at the bottom of the PDF is excluded from the Closing Balance",
       "multiline_wrapping_rule": "To/From counterparty, FX rate, and card last-4 digits wrap 2-4 lines",
       "qbo_xero_datev_gotcha": "Parsing the 'Pending transactions' footer section breaks opening-to-closing balance tie-out",
-      "quirk_tags": ["dual_columns", "fx_subrow", "pending_section_trap", "multiline_memo"]
+      "quirk_tags": ["dual_columns", "fx_subrow", "pending_section_trap", "multiline_memo", "mixed_currency_trap"]
     },
     {
       "id": "eu-wise-business",
@@ -414,7 +414,7 @@
       "balance_column_trap": "Currency conversion rows reference a second currency amount inside the description column",
       "multiline_wrapping_rule": "Reference, Wise transaction ID, and conversion rate wrap 3 lines under description",
       "qbo_xero_datev_gotcha": "Multi-currency conversion notes contain secondary monetary figures that naive rightmost-number extractors confuse with the ledger amount",
-      "quirk_tags": ["fx_subrow", "multiline_memo", "balance_trap"]
+      "quirk_tags": ["fx_subrow", "multiline_memo", "balance_trap", "fee_split", "mixed_currency_trap"]
     },
     {
       "id": "eu-deutsche-bank-datev",
@@ -684,7 +684,7 @@
       "balance_column_trap": "Opening balance and Closing totals sit in the main table body",
       "multiline_wrapping_rule": "Pre-authorized debits wrap 2-3 lines with trace numbers",
       "qbo_xero_datev_gotcha": "Column headers ('Amounts deducted from your account') wrap across 3 header lines, throwing off naive header-row detectors",
-      "quirk_tags": ["year_rollover", "dual_columns", "repeated_headers", "multiline_memo"]
+      "quirk_tags": ["year_rollover", "dual_columns", "repeated_headers", "multiline_memo", "merchant_continuation"]
     },
     {
       "id": "au-commbank-business",
@@ -699,7 +699,7 @@
       "balance_column_trap": "OPENING BALANCE and CLOSING BALANCE rows sit inline with CR/DR suffixes",
       "multiline_wrapping_rule": "Card value date ('Value Date: 03/01/2026') and merchant location wrap onto lines 2-3",
       "qbo_xero_datev_gotcha": "CR suffix on positive bank balances confuses accounting tools that treat CR as negative on asset accounts",
-      "quirk_tags": ["year_rollover", "dual_columns", "cr_dr_balance_suffix", "multiline_memo"]
+      "quirk_tags": ["year_rollover", "dual_columns", "cr_dr_balance_suffix", "multiline_memo", "merchant_continuation", "embedded_memo_dates"]
     },
     {
       "id": "au-anz-business",
@@ -729,7 +729,7 @@
       "balance_column_trap": "Opening Balance and Closing Balance inside table; disclaimer blocks at page footers",
       "multiline_wrapping_rule": "Direct Entry descriptions include remitter name and reference across 2-3 lines",
       "qbo_xero_datev_gotcha": "DD/MM/YY dates imported without explicit Australian locale flip dates in US QuickBooks instances",
-      "quirk_tags": ["dual_columns", "repeated_headers", "multiline_memo"]
+      "quirk_tags": ["dual_columns", "repeated_headers", "multiline_memo", "merchant_continuation"]
     },
     {
       "id": "au-nab-business",
@@ -759,7 +759,7 @@
       "balance_column_trap": "Balance Brought Forward and Balance Carried Forward repeat across pages",
       "multiline_wrapping_rule": "FAST / PayNow / GIRO references wrap 3-5 lines with remittance codes",
       "qbo_xero_datev_gotcha": "Multi-currency DBS MCA statements stack SGD, USD, and EUR ledgers sequentially in a single PDF",
-      "quirk_tags": ["dual_columns", "carried_forward", "multi_account_pdf", "multiline_memo"]
+      "quirk_tags": ["dual_columns", "carried_forward", "multi_account_pdf", "multiline_memo", "sgd_prefix", "mixed_currency_trap"]
     },
     {
       "id": "sg-ocbc-business",
@@ -774,7 +774,7 @@
       "balance_column_trap": "Total Withdrawals / Total Deposits summary row sits immediately below the final transaction",
       "multiline_wrapping_rule": "GIRO and FAST narratives wrap 2-4 lines with counterparty bank codes",
       "qbo_xero_datev_gotcha": "Two dates (Txn Date and Value Date) sit in adjacent narrow columns that merge into one token when PDF kerning is tight",
-      "quirk_tags": ["dual_columns", "dual_dates", "repeated_headers", "multiline_memo"]
+      "quirk_tags": ["dual_columns", "dual_dates", "repeated_headers", "multiline_memo", "sgd_prefix"]
     },
     {
       "id": "sg-uob-business",

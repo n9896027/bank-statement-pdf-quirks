@@ -1,0 +1,78 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 846 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 42 740 Tm
+(SYNTHETIC  /  Singapore multi-currency account) Tj
+/F1 9 Tf
+1 0 0 1 42 722 Tm
+(2026-05-01 to 2026-05-31    SGD    Account: SYN-SGD-0017    Page 1 of 1) Tj
+/F1 9 Tf
+1 0 0 1 42 704 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 686 Tm
+(SGD wallet    Opening S$2,000.00) Tj
+/F1 9 Tf
+1 0 0 1 42 668 Tm
+(2026-05-04    FAST CREDIT PIER            S$685.40) Tj
+/F1 9 Tf
+1 0 0 1 42 650 Tm
+(2026-05-08    GIRO UTILITIES             -S$155.25) Tj
+/F1 9 Tf
+1 0 0 1 42 632 Tm
+(2026-05-19    PAYNOW STUDIO               -S$99.00) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+(SGD wallet    Closing S$2,431.15) Tj
+/F1 9 Tf
+1 0 0 1 42 596 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 578 Tm
+(USD wallet    Opening US$100.00) Tj
+/F1 9 Tf
+1 0 0 1 42 560 Tm
+(2026-05-20    WIRE CREDIT                 US$75.00) Tj
+/F1 9 Tf
+1 0 0 1 42 542 Tm
+(USD wallet    Closing US$175.00) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 17 - Singapore multi-currency account) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001162 00000 n 
+0000001298 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1439
+%%EOF

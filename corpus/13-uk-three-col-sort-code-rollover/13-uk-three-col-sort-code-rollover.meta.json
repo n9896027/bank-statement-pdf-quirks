@@ -1,0 +1,24 @@
+{
+  "id": "13-uk-three-col-sort-code-rollover",
+  "title": "Synthetic Case 13 - UK business current account",
+  "bank_style": "UK business current account",
+  "account_id": "SYN-GBP-0013",
+  "account_type": "CHECKING",
+  "currency": "GBP",
+  "decimals": 2,
+  "period_start": "2025-12-16",
+  "period_end": "2026-01-15",
+  "opening_minor": 300000,
+  "deposits_minor": 200075,
+  "withdrawals_minor": 89995,
+  "closing_minor": 410080,
+  "transaction_count": 4,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "three_columns",
+    "sort_code",
+    "year_rollover"
+  ],
+  "synthetic_only": true
+}

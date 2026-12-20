@@ -1,0 +1,30 @@
+{
+  "id": "16-corporate-card-no-running-balance",
+  "title": "Synthetic Case 16 - US corporate card",
+  "bank_style": "US corporate card",
+  "account_id": "SYN-USD-0016",
+  "account_type": "CREDITCARD",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-04-01",
+  "period_end": "2026-04-30",
+  "opening_minor": -80000,
+  "deposits_minor": 82050,
+  "withdrawals_minor": 57395,
+  "closing_minor": -55345,
+  "transaction_count": 5,
+  "page_count": 1,
+  "statement_sign_inverted": true,
+  "quirks_tested": [
+    "credit_card_inverted",
+    "no_running_balance",
+    "section_totals"
+  ],
+  "running_balance_printed": false,
+  "printed_section_totals_minor": [
+    -80000,
+    40000,
+    15345
+  ],
+  "synthetic_only": true
+}

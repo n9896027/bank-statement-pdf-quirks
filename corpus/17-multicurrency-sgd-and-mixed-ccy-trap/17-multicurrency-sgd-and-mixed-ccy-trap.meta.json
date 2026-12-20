@@ -1,0 +1,30 @@
+{
+  "id": "17-multicurrency-sgd-and-mixed-ccy-trap",
+  "title": "Synthetic Case 17 - Singapore multi-currency account",
+  "bank_style": "Singapore multi-currency account",
+  "account_id": "SYN-SGD-0017",
+  "account_type": "CHECKING",
+  "currency": "SGD",
+  "decimals": 2,
+  "period_start": "2026-05-01",
+  "period_end": "2026-05-31",
+  "opening_minor": 200000,
+  "deposits_minor": 68540,
+  "withdrawals_minor": 25425,
+  "closing_minor": 243115,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "sgd_prefix",
+    "mixed_currency_trap"
+  ],
+  "mixed_currency_trap": {
+    "action": "reject_merge",
+    "ledger_currency": "SGD",
+    "foreign_currency": "USD",
+    "foreign_amount_minor": 7500,
+    "foreign_description": "WIRE CREDIT"
+  },
+  "synthetic_only": true
+}

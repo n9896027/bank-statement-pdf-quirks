@@ -1,65 +1,40 @@
-# Exact-Cent Reconciliation Math
+# Reconciliation in minor units
 
-An automated bank statement parser that does not mathematically prove its output against the statement's Opening and Closing balances will eventually corrupt a client's general ledger.
+Read the sign and separators in context. A trailing minus or parentheses can mark a debit. An Australian balance suffix describes the balance itself. In the DATEV fixture, `14.250,75` means `1425075` cents.
 
-## 1. Why IEEE-754 Floating Point Fails Accounting
+| Display | Currency | Decimal places | Minor units |
+| --- | --- | ---: | ---: |
+| -1,245.60 | USD | 2 | -124560 |
+| 1,250,000 | JPY | 0 | 1250000 |
+| 42.125 | KWD | 3 | 42125 |
 
-In JavaScript, Python (`float`), and most C-family runtimes, binary floating-point arithmetic cannot represent base-10 fractions like `0.10` or `0.20` exactly:
+The corpus uses two decimal places. The [offline worksheet](tieout-bench.html) accepts zero to six. Validate digit groups, split the decimal string and pad the fractional digits on the right. Reject excess precision. Convert the signed digits to an integer directly. The worksheet uses `BigInt`. The generator stores small exact integers in JSON and uses integer division for formatting.
 
-```js
-0.1 + 0.2 === 0.3 // false (0.30000000000000004)
-19.99 * 100       // 1998.9999999999998
+## Period and row checks
+
+```text
+residual = opening_minor + deposits_minor - withdrawals_minor - closing_minor
+running[i] = running[i - 1] + amount_minor[i]
 ```
 
-Summing 400 bank rows in floating point routinely introduces `±0.01` rounding drift, causing false-positive tie-out failures or silent penny discrepancies in QuickBooks and Xero.
+Deposits and withdrawals are unsigned totals. Each row carries its sign. Compare running balances to printed values when available. A computed chain alone cannot detect a missing row if both the rows and the expected totals came from the same extraction.
 
-## 2. Integer Minor-Unit Representation
+A zero residual is necessary but leaves several questions open. The following controls use the synthetic statements directly.
 
-Convert every monetary string directly into an exact integer in the currency's smallest unit (`minor_units`) without passing through `parseFloat`:
+| Case | Additional check |
+| --- | --- |
+| 13, 14 | Parse fixed column positions, dates, wrapped text and printed balances before comparing with CSV. |
+| 15 | For each sale, gross less the positive fee equals net. Post gross and a negative fee once. The two nets less the payout increase cash by 179.70. |
+| 16 | Printed payment and card totals are -800.00, 400.00 and 153.45. Reverse signs for the ledger. Its closing liability is -553.45. |
+| 17 | Check currency before summing. The USD wallet belongs to a separate ledger even if the amounts happen to cancel. |
+| 18 | Compare the January close and February opening before joining. A one-cent gap must stop the join. Replaying J02 produces a residual of -12525 cents. Removing its repeated copy restores zero. |
+| 19 | Keep distinct same-day entries. Escape the merchant text after truncating the name, then check the decoded name and memo against CSV. |
+| 20 | Follow the trailer's `/Encrypt` reference and read the stream using the public test password. An unreadable page cannot establish a zero balance. |
 
-| Currency | Decimal Places (`d`) | Display String | Exact Integer (`minor_units`) |
-| :--- | :---: | :---: | ---: |
-| USD / EUR / GBP / AED / CAD / AUD / SGD | 2 | `-1,245.60` | `-124560` |
-| JPY / KRW | 0 | `1,250,000` | `1250000` |
-| KWD / BHD / OMR | 3 | `42.125` | `42125` |
+## Stable transaction IDs
 
-Reference string-to-minor-unit algorithm:
-1. Detect and strip sign indicators (leading `-`, trailing `-`, outer `(...)`, or `DR`/`S` debit polarity).
-2. Normalize regional separators (strip non-breaking spaces; for European comma decimals, strip `.` thousands separators and convert `,` to `.`).
-3. Split on `.` into `[whole, frac = ""]`.
-4. Verify `frac.length <= decimals` and right-pad `frac` with zeros to `decimals`.
-5. Parse with `BigInt` (or safe integer when `< 2^53 - 1`): `sign * (BigInt(whole) * 10n ** BigInt(decimals) + BigInt(frac))`.
+The fixture ID includes a date, a digest prefix derived from the synthetic account, date, amount and occurrence index, and the index itself. Tests compare CSV and QBO IDs, enforce uniqueness per file and limit each ID to 32 characters. These IDs require stable ordering. For overlapping extracts, use a stable bank reference within the same account and currency. Flag conflicting references for review.
 
-## 3. The Two Mandatory Tie-Out Invariants
+## Verification
 
-### Invariant A: Statement Period Tie-Out (Required for Every Statement)
-
-$$
-\text{Opening}_{\text{minor}} + \sum \text{Deposits}_{\text{minor}} - \sum \text{Withdrawals}_{\text{minor}} \equiv \text{Closing}_{\text{minor}}
-$$
-
-Using signed transaction amounts (`deposits > 0`, `withdrawals < 0`):
-
-$$
-\text{Opening}_{\text{minor}} + \sum_{i=1}^{N} \text{Amount}_{i,\text{minor}} \equiv \text{Closing}_{\text{minor}}
-$$
-
-If the residual `delta = (opening + sum(amounts)) - closing` is non-zero:
-- **Never silently export to QBO/Xero.**
-- Flag the exact residual in minor units (`delta`), surface candidate causes (missing page, unparsed check column, swallowed carried-forward row, inverted sign), and block automated ledger import until resolved.
-
-### Invariant B: Per-Row Running Balance Chain (When Printed by Bank)
-
-Whenever row $i$ prints a running balance $B_i$:
-
-$$
-B_{i-1} + \text{Amount}_{i,\text{minor}} \equiv B_i
-$$
-
-Running-balance chaining pinpoints the **exact single row** where an OCR glitch, swapped Debit/Credit column, or swallowed continuation line occurred—turning a 20-page manual hunt into a 1-line deterministic diagnostic.
-
-## 4. Duplicate-Safe `.QBO` / OFX `FITID` Construction
-
-QuickBooks Online deduplicates `.QBO` imports by `<FITID>`.
-- Naive sequential IDs (`1`, `2`, `3`) collide across overlapping statement uploads.
-- Include `(account_hash, posting_date_yyyymmdd, signed_minor_units, occurrence_index_for_same_day_amount)` inside a deterministic hash so identical recurring charges on the same day receive distinct, reproducible `FITID` values.
+Run `npm test` at the repository root. See the [20-case table](../README.md#synthetic-statements) and [machine-readable manifest](../corpus/manifest.json) for the expected files.

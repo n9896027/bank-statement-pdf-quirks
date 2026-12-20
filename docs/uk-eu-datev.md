@@ -1,38 +1,18 @@
-# UK, European & DATEV Bank Statement PDF Quirks (15 Institutions)
+# UK, European and DATEV layouts
 
-UK high-street banks, European SEPA institutions, and German DATEV-oriented business statements introduce localized number formats, date-order ambiguity, and page-boundary balance rows that routinely break U.S.-centric parsers.
+The [catalog](../catalog/banks-quirks-55.json) covers 15 UK and European profiles. The cases below isolate layout features using synthetic data.
 
-## 1. `DD/MM/YYYY` vs `MM/DD/YYYY` Silent Flip
-Affected profiles: **Santander UK**, **Monzo**, **Starling**, **Revolut**, **ING NL**, **Deutsche Bank**, **Commerzbank**, **Sparkasse**, **N26**.
+## UK business accounts
 
-- A date like `04/05/2026` means **4 May 2026** in the UK/EU, not April 5.
-- If a CSV or QBO pipeline feeds `04/05/2026` into a US-locale importer without normalizing to ISO-8601 (`2026-05-04`) or OFX `YYYYMMDD` (`20260504`), transactions from the 1st through the 12th silently land in the wrong month.
+- **Barclays, HSBC UK and NatWest**. In case 03 a blank date with a populated amount column inherits the last transaction date inside the same section. A balance brought or carried forward marks a boundary. Case 08 demonstrates this pattern across two pages.
+- **Barclays, Lloyds and Starling**. Check the positions of outgoing amounts, incoming amounts and balances separately. Case 13 prints `Money out`, `Money in` and `Balance`. The sort code `00-00-00` is a branch placeholder. The account field alone supplies the QBO account ID.
+- **Year rollover**. Case 13 spans 16 December 2025 through 15 January 2026. Resolve `31 Dec` and `02 Jan` within that interval. A correct residual alone cannot validate the year.
+- **Monzo and Santander UK**. Interpret numeric day-first dates using the profile. A balance suffix such as `OD` may indicate an overdraft.
 
-## 2. Brought Forward & Carried Forward Page-Break Rows
-Affected profiles: **Barclays**, **HSBC UK**, **NatWest**, **Commerzbank**, **Sparkasse**.
+## European amounts and digital accounts
 
-- Multi-page UK and German statements insert synthetic balance rows inside the transaction table at every page boundary:
-  - `BALANCE BROUGHT FORWARD` / `Übertrag` (top of page N)
-  - `BALANCE CARRIED FORWARD` / `Zwischensumme` (bottom of page N)
-- These rows share the exact Balance column X-coordinate of normal transactions. Treating them as real movements breaks tie-out immediately.
+Case 09 uses German decimal commas. Read `1.250,75` as 125075 cents. For this account, `S` (Soll) marks an outflow and `H` (Haben) an inflow. Deutsche Bank and Sparkasse profiles also include booking and value dates. Keep the posting date consistent throughout the export. Check for space grouping in French layouts and `Af` or `Bij` in Dutch ones.
 
-## 3. Ditto Date Omission (Same-Day Blank Dates)
-Affected profiles: **Barclays**, **HSBC UK**, **NatWest**.
+For **Wise Business** and **Revolut Business**, distinguish an original currency memo from a posting and a pending hold from a settled debit. In case 11 the EUR fee changes cash while the quoted USD amount does not. If a second wallet has its own balances, apply the [case 17 currency check](uae-apac-fintech.md) before combining rows.
 
-- When four payments clear on `05 Jan`, only the first row prints `05 Jan`. Rows 2–4 leave the Date column blank.
-- **Safe resolution rule**: Carry forward `lastTransactionDate` across subsequent rows within the same page/ledger block whenever the amount columns contain a valid numeric entry and the date column is empty.
-
-## 4. European Decimal Commas, Space Thousands & `S`/`H` Polarity (DATEV)
-Affected profiles: **Deutsche Bank**, **Commerzbank**, **Sparkasse**, **BNP Paribas**, **ING NL**, **N26**.
-
-- German statements format numbers as `1.250,75` (period = thousands separator, comma = decimal separator).
-- French statements (**BNP Paribas**) use a non-breaking space (`U+00A0`) as the thousands separator: `1 450,20`.
-- German DATEV statements frequently indicate polarity with trailing `S` (*Soll* = debit/outflow) and `H` (*Haben* = credit/inflow), or Dutch `Af` (debit) / `Bij` (credit) at **ING NL**.
-- **DATEV Buchungsstapel caution**: Confirm whether the accounting target expects German CSV (`;` delimiter, comma decimal, explicit `S`/`H` column) or Xero/QBO signed dot-decimal minor units.
-
-## 5. Multi-Currency Fintech & Pending Sections
-Affected profiles: **Revolut Business**, **Wise Business**, **Monzo Business**, **Starling Business**.
-
-- **Pending transactions trap (Revolut)**: Pending card authorizations printed in a trailing section are *excluded* from the statement Closing Balance. Including them guarantees reconciliation failure.
-- **FX sub-row trap (Wise / Revolut / N26)**: Cross-border transactions embed original currency amounts (`USD 420.00 @ 1.0842`) inside the description block. Anchor extraction by column X-coordinates, never by scanning for the first or last monetary regex match on a line.
-- **Overdraft suffix (`D` / `OD`)**: UK banks mark overdrawn balances with a trailing `D` or `OD` (`1,240.15 D`). Convert to negative minor units (`-124015`) before checking running balances.
+Run `npm test` from the root. See the [corpus table](../README.md#synthetic-statements) and [reconciliation checks](reconciliation-math.md).

@@ -1,0 +1,30 @@
+{
+  "id": "18-cross-month-continuity-and-dedup",
+  "title": "Synthetic Case 18 - Monthly account statements",
+  "bank_style": "Monthly account statements",
+  "account_id": "SYN-USD-0018",
+  "account_type": "CHECKING",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-01-01",
+  "period_end": "2026-02-28",
+  "opening_minor": 100000,
+  "deposits_minor": 120500,
+  "withdrawals_minor": 57525,
+  "closing_minor": 162975,
+  "transaction_count": 4,
+  "page_count": 2,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "month_continuity",
+    "overlap_dedup"
+  ],
+  "continuity": {
+    "january_closing_minor": 169975,
+    "february_opening_minor": 169975,
+    "broken_opening_minor": 169976,
+    "duplicate_reference": "J02",
+    "raw_residual_minor": -12525
+  },
+  "synthetic_only": true
+}

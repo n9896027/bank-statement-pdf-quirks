@@ -1,0 +1,81 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 1025 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 42 740 Tm
+(SYNTHETIC  /  UK business current account) Tj
+/F1 9 Tf
+1 0 0 1 42 722 Tm
+(2025-12-16 to 2026-01-15    GBP    Account: SYN-GBP-0013    Page 1 of 1) Tj
+/F1 9 Tf
+1 0 0 1 42 704 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 686 Tm
+(Sort Code: 00-00-00    Business current account) Tj
+/F1 9 Tf
+1 0 0 1 42 668 Tm
+(Opening balance  3,000.00) Tj
+/F1 9 Tf
+1 0 0 1 42 650 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 632 Tm
+(Date    Details                        Money out      Money in       Balance) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+(29 Dec  FASTER PAYMENT WREN                           1,240.25      4,240.25) Tj
+/F1 9 Tf
+1 0 0 1 42 596 Tm
+(31 Dec  DIRECT DEBIT RENT                 890.00                    3,350.25) Tj
+/F1 9 Tf
+1 0 0 1 42 578 Tm
+(02 Jan  BACS CREDIT ALDER                               760.50      4,110.75) Tj
+/F1 9 Tf
+1 0 0 1 42 560 Tm
+(08 Jan  ACCOUNT FEE                         9.95                    4,100.80) Tj
+/F1 9 Tf
+1 0 0 1 42 542 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 524 Tm
+(Closing balance  4,100.80) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 13 - UK business current account) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001342 00000 n 
+0000001478 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1614
+%%EOF

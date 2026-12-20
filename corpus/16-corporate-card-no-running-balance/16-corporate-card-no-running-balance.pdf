@@ -1,0 +1,105 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 1490 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 42 740 Tm
+(SYNTHETIC  /  US corporate card) Tj
+/F1 9 Tf
+1 0 0 1 42 722 Tm
+(2026-04-01 to 2026-04-30    USD    Account: SYN-USD-0016    Page 1 of 1) Tj
+/F1 9 Tf
+1 0 0 1 42 704 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 686 Tm
+(Previous amount due  800.00) Tj
+/F1 9 Tf
+1 0 0 1 42 668 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 650 Tm
+(Posted         Activity                                      Amount) Tj
+/F1 9 Tf
+1 0 0 1 42 632 Tm
+(Payments) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+(2026-04-02     AUTOPAY                                      -800.00) Tj
+/F1 9 Tf
+1 0 0 1 42 596 Tm
+(Payments total                                              -800.00) Tj
+/F1 9 Tf
+1 0 0 1 42 578 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 560 Tm
+(Virtual card A) Tj
+/F1 9 Tf
+1 0 0 1 42 542 Tm
+(2026-04-07     ATLAS HOSTING                                 420.50) Tj
+/F1 9 Tf
+1 0 0 1 42 524 Tm
+(2026-04-10     ATLAS CREDIT                                  -20.50) Tj
+/F1 9 Tf
+1 0 0 1 42 506 Tm
+(Card A total                                                 400.00) Tj
+/F1 9 Tf
+1 0 0 1 42 488 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 470 Tm
+(Virtual card B) Tj
+/F1 9 Tf
+1 0 0 1 42 452 Tm
+(2026-04-14     CEDAR RAIL                                    123.45) Tj
+/F1 9 Tf
+1 0 0 1 42 434 Tm
+(2026-04-21     WREN TAXI                                      30.00) Tj
+/F1 9 Tf
+1 0 0 1 42 416 Tm
+(Card B total                                                 153.45) Tj
+/F1 9 Tf
+1 0 0 1 42 398 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 380 Tm
+(New amount due  553.45) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 16 - US corporate card) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001807 00000 n 
+0000001943 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+2069
+%%EOF

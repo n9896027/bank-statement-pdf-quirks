@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
  * Zero-dependency synthetic bank statement corpus generator.
- * Produces 12 structurally valid PDF 1.4 statements containing deliberate
+ * Produces 20 structurally valid PDF 1.4 statements containing deliberate
  * real-world layout traps alongside exact-cent golden CSV, QBO, and metadata files.
  *
- * All account numbers, company names, and transactions are 100% fictional.
+ * Account identifiers and transactions are fictional. Brand names describe layout families.
  */
 
+import { extendedCases } from "./extended-cases.mjs";
+import { demoSecurity } from "./pdf-security.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -15,7 +17,6 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, "..");
-const CORPUS_DIR = path.join(ROOT_DIR, "corpus");
 
 function escapePdfText(str) {
   return String(str)
@@ -28,7 +29,8 @@ function escapePdfText(str) {
  * Build a minimal, spec-compliant PDF 1.4 byte buffer with valid xref offsets.
  * Each page is an array of { x, y, text, size?, font? } drawing ops.
  */
-function buildPdfDocument(pages, title) {
+function buildPdfDocument(pages, title, encrypted) {
+  const security = encrypted ? demoSecurity() : null;
   const objects = [];
   const addObj = (body) => {
     objects.push(body);
@@ -56,20 +58,25 @@ function buildPdfDocument(pages, title) {
       lines.push(`(${escapePdfText(op.text)}) Tj`);
     }
     lines.push("ET");
-    const streamData = lines.join("\n") + "\n";
-    const byteLen = Buffer.byteLength(streamData, "utf8");
-    const contentId = addObj(
-      `<< /Length ${byteLen} >>\nstream\n${streamData}endstream`
-    );
+    const plain = Buffer.from(lines.join("\n") + "\n");
+    const stream = security ? security.transform(objects.length + 1, plain) : plain;
+    const contentId = addObj(Buffer.concat([
+      Buffer.from(`<< /Length ${stream.length} >>\nstream\n`), stream,
+      Buffer.from(security ? "\nendstream" : "endstream")
+    ]));
     const pageId = addObj(
       `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 ${fontRegularId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>`
     );
     pageIds.push(pageId);
   }
 
-  const infoId = addObj(
+  const infoId = security ? null : addObj(
     `<< /Title (${escapePdfText(title)}) /Producer (bank-statement-pdf-quirks synthetic generator) >>`
   );
+
+  const trailerFields = security
+    ? `/Encrypt ${addObj(security.dictionary)} 0 R /ID [<${security.id}> <${security.id}>]`
+    : `/Info ${infoId} 0 R`;
 
   objects[0] = "<< /Type /Catalog /Pages 2 0 R >>";
   objects[1] = `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`;
@@ -89,7 +96,9 @@ function buildPdfDocument(pages, title) {
   for (let i = 0; i < objects.length; i++) {
     offsets.push(cursor);
     const objNum = i + 1;
-    pushStr(`${objNum} 0 obj\n${objects[i]}\nendobj\n`);
+    pushStr(`${objNum} 0 obj\n`);
+    pushStr(objects[i]);
+    pushStr("\nendobj\n");
   }
 
   const xrefStart = cursor;
@@ -101,7 +110,7 @@ function buildPdfDocument(pages, title) {
   }
 
   pushStr(
-    `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R /Info ${infoId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`
+    `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R ${trailerFields} >>\nstartxref\n${xrefStart}\n%%EOF\n`
   );
 
   return Buffer.concat(chunks);
@@ -110,9 +119,10 @@ function buildPdfDocument(pages, title) {
 function formatMinorDecimal(minor, decimals = 2, opts = {}) {
   const { european = false, signed = true, thousands = false } = opts;
   const neg = minor < 0;
-  const abs = Math.abs(minor);
-  const scale = 10 ** decimals;
-  const whole = Math.floor(abs / scale);
+  if (!Number.isSafeInteger(minor)) throw new RangeError("Unsafe minor units");
+  const abs = BigInt(Math.abs(minor));
+  const scale = 10n ** BigInt(decimals);
+  const whole = abs / scale;
   const frac = decimals > 0 ? String(abs % scale).padStart(decimals, "0") : "";
   let wholeStr = String(whole);
   if (thousands) {
@@ -180,6 +190,11 @@ function buildGoldenCsv(spec) {
   return rows.join("\n") + "\n";
 }
 
+function escapeSgml(text) {
+  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+
 function buildGoldenQbo(spec) {
   const decimals = spec.decimals ?? 2;
   const occMap = new Map();
@@ -195,8 +210,8 @@ function buildGoldenQbo(spec) {
     const trnType = tx.amount_minor >= 0 ? "CREDIT" : "DEBIT";
     const dtPosted = tx.date.replace(/-/g, "") + "120000";
     const amt = formatMinorDecimal(tx.amount_minor, decimals, { signed: true });
-    const name = tx.description.slice(0, 32).replace(/[&<>]/g, " ");
-    const memo = tx.description.replace(/[&<>]/g, " ");
+    const name = escapeSgml(tx.description.slice(0, 32));
+    const memo = escapeSgml(tx.description);
     return [
       "          <STMTTRN>",
       `            <TRNTYPE>${trnType}</TRNTYPE>`,
@@ -780,9 +795,15 @@ function defineSyntheticCases() {
   ];
 }
 
-export function generateAll() {
-  fs.mkdirSync(CORPUS_DIR, { recursive: true });
-  const cases = defineSyntheticCases();
+function writeArtifact(relative, data) {
+  const target = path.join(ROOT_DIR, relative);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, data);
+}
+
+export function generateAll(emit = writeArtifact) {
+  const cases = [...defineSyntheticCases(), ...extendedCases(buildTextLinesPage)];
+  const presets = [];
   const manifestCases = [];
 
   for (const spec of cases) {
@@ -799,11 +820,10 @@ export function generateAll() {
     spec.withdrawals_minor = withdrawalsMinor;
     spec.closing_minor = spec.opening_minor + depositsMinor - withdrawalsMinor;
 
-    const caseDir = path.join(CORPUS_DIR, spec.id);
-    fs.mkdirSync(caseDir, { recursive: true });
+    const base = `corpus/${spec.id}/${spec.id}`;
 
     const pdfPages = spec.renderPages(spec);
-    const pdfBuf = buildPdfDocument(pdfPages, spec.title);
+    const pdfBuf = buildPdfDocument(pdfPages, spec.title, spec.checks?.encryption);
     const csvText = buildGoldenCsv(spec);
     const qboText = buildGoldenQbo(spec);
 
@@ -825,17 +845,28 @@ export function generateAll() {
       page_count: pdfPages.length,
       statement_sign_inverted: Boolean(spec.statement_sign_inverted),
       quirks_tested: spec.quirks_tested,
+      ...spec.checks,
       synthetic_only: true
     };
 
-    fs.writeFileSync(path.join(caseDir, `${spec.id}.pdf`), pdfBuf);
-    fs.writeFileSync(path.join(caseDir, `${spec.id}.golden.csv`), csvText, "utf8");
-    fs.writeFileSync(path.join(caseDir, `${spec.id}.golden.qbo`), qboText, "utf8");
-    fs.writeFileSync(
-      path.join(caseDir, `${spec.id}.meta.json`),
-      JSON.stringify(meta, null, 2) + "\n",
-      "utf8"
-    );
+    emit(base + ".pdf", pdfBuf);
+    emit(base + ".golden.csv", csvText);
+    emit(base + ".golden.qbo", qboText);
+    emit(base + ".meta.json", JSON.stringify(meta, null, 2) + "\n");
+    presets.push({
+      id: spec.id, currency: spec.currency, decimals: spec.decimals,
+      period: [spec.period_start, spec.period_end],
+      totals: [spec.opening_minor, depositsMinor, withdrawalsMinor, spec.closing_minor],
+      rows: spec.transactions.map(t => [t.date, t.description, t.amount_minor]),
+      ...spec.checks,
+      ...(spec.checks?.fitid_max_length && {
+        encoded: qboText.match(/<MEMO>[^<]+<\/MEMO>/)[0],
+        fitids: [...qboText.matchAll(/<FITID>([^<]+)/g)].map(match => match[1])
+      }),
+      ...(spec.checks?.encryption && {
+        marker: pdfBuf.toString("latin1").match(/\/Encrypt \d+ 0 R/)[0]
+      })
+    });
 
     manifestCases.push({
       id: spec.id,
@@ -856,12 +887,14 @@ export function generateAll() {
     total_cases: manifestCases.length,
     cases: manifestCases
   };
-  fs.writeFileSync(
-    path.join(CORPUS_DIR, "manifest.json"),
-    JSON.stringify(manifest, null, 2) + "\n",
-    "utf8"
-  );
-
+  emit("corpus/manifest.json", JSON.stringify(manifest, null, 2) + "\n");
+  const benchPath = "docs/tieout-bench.html";
+  const html = fs.readFileSync(path.join(ROOT_DIR, benchPath), "utf8");
+  const slot = /<script id="presets" type="application\/json">[\s\S]*?<\/script>/;
+  if (!slot.test(html)) throw new Error("Missing bench presets");
+  const json = presets.map(row => JSON.stringify(row).replaceAll("<", "\\u003c")).join(",\n");
+  emit(benchPath, html.replace(slot, () =>
+    `<script id="presets" type="application/json">[\n${json}\n]</script>`));
   return manifest;
 }
 

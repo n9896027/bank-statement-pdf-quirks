@@ -1,0 +1,24 @@
+{
+  "id": "19-qbo-sgml-escaping-and-fitid-bounds",
+  "title": "Synthetic Case 19 - Merchant text and repeated amounts",
+  "bank_style": "Merchant text and repeated amounts",
+  "account_id": "SYN-USD-0019",
+  "account_type": "CHECKING",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-06-01",
+  "period_end": "2026-06-30",
+  "opening_minor": 90000,
+  "deposits_minor": 500,
+  "withdrawals_minor": 3998,
+  "closing_minor": 86502,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "sgml_escaping",
+    "fitid_bounds"
+  ],
+  "fitid_max_length": 32,
+  "synthetic_only": true
+}

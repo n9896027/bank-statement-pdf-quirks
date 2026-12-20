@@ -1,0 +1,66 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 610 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 42 740 Tm
+(SYNTHETIC  /  Merchant text and repeated amounts) Tj
+/F1 9 Tf
+1 0 0 1 42 722 Tm
+(2026-06-01 to 2026-06-30    USD    Account: SYN-USD-0019    Page 1 of 1) Tj
+/F1 9 Tf
+1 0 0 1 42 704 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 686 Tm
+(Opening balance  900.00) Tj
+/F1 9 Tf
+1 0 0 1 42 668 Tm
+(2026-06-05    PINE & CO <EAST> "A"                  -19.99) Tj
+/F1 9 Tf
+1 0 0 1 42 650 Tm
+(2026-06-05    PINE & CO <EAST> "B"                  -19.99) Tj
+/F1 9 Tf
+1 0 0 1 42 632 Tm
+(2026-06-08    CREDIT <RETURN> & HANDLING              5.00) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+(Closing balance  865.02) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 19 - Merchant text and repeated amounts) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000000926 00000 n 
+0000001062 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1205
+%%EOF

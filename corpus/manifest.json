@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "synthetic_only": true,
-  "total_cases": 12,
+  "total_cases": 20,
   "cases": [
     {
       "id": "01-year-rollover-dec-jan",
@@ -173,6 +173,121 @@
       "csv": "corpus/12-credit-card-inverted-polarity/12-credit-card-inverted-polarity.golden.csv",
       "qbo": "corpus/12-credit-card-inverted-polarity/12-credit-card-inverted-polarity.golden.qbo",
       "meta": "corpus/12-credit-card-inverted-polarity/12-credit-card-inverted-polarity.meta.json"
+    },
+    {
+      "id": "13-uk-three-col-sort-code-rollover",
+      "currency": "GBP",
+      "pages": 1,
+      "transactions": 4,
+      "quirks_tested": [
+        "three_columns",
+        "sort_code",
+        "year_rollover"
+      ],
+      "pdf": "corpus/13-uk-three-col-sort-code-rollover/13-uk-three-col-sort-code-rollover.pdf",
+      "csv": "corpus/13-uk-three-col-sort-code-rollover/13-uk-three-col-sort-code-rollover.golden.csv",
+      "qbo": "corpus/13-uk-three-col-sort-code-rollover/13-uk-three-col-sort-code-rollover.golden.qbo",
+      "meta": "corpus/13-uk-three-col-sort-code-rollover/13-uk-three-col-sort-code-rollover.meta.json"
+    },
+    {
+      "id": "14-ca-au-dualcol-multiline-rollover",
+      "currency": "CAD",
+      "pages": 1,
+      "transactions": 4,
+      "quirks_tested": [
+        "dual_columns",
+        "merchant_continuation",
+        "year_rollover"
+      ],
+      "pdf": "corpus/14-ca-au-dualcol-multiline-rollover/14-ca-au-dualcol-multiline-rollover.pdf",
+      "csv": "corpus/14-ca-au-dualcol-multiline-rollover/14-ca-au-dualcol-multiline-rollover.golden.csv",
+      "qbo": "corpus/14-ca-au-dualcol-multiline-rollover/14-ca-au-dualcol-multiline-rollover.golden.qbo",
+      "meta": "corpus/14-ca-au-dualcol-multiline-rollover/14-ca-au-dualcol-multiline-rollover.meta.json"
+    },
+    {
+      "id": "15-paypal-gross-fee-net-settlement",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 5,
+      "quirks_tested": [
+        "gross_fee_net",
+        "fee_split"
+      ],
+      "pdf": "corpus/15-paypal-gross-fee-net-settlement/15-paypal-gross-fee-net-settlement.pdf",
+      "csv": "corpus/15-paypal-gross-fee-net-settlement/15-paypal-gross-fee-net-settlement.golden.csv",
+      "qbo": "corpus/15-paypal-gross-fee-net-settlement/15-paypal-gross-fee-net-settlement.golden.qbo",
+      "meta": "corpus/15-paypal-gross-fee-net-settlement/15-paypal-gross-fee-net-settlement.meta.json"
+    },
+    {
+      "id": "16-corporate-card-no-running-balance",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 5,
+      "quirks_tested": [
+        "credit_card_inverted",
+        "no_running_balance",
+        "section_totals"
+      ],
+      "pdf": "corpus/16-corporate-card-no-running-balance/16-corporate-card-no-running-balance.pdf",
+      "csv": "corpus/16-corporate-card-no-running-balance/16-corporate-card-no-running-balance.golden.csv",
+      "qbo": "corpus/16-corporate-card-no-running-balance/16-corporate-card-no-running-balance.golden.qbo",
+      "meta": "corpus/16-corporate-card-no-running-balance/16-corporate-card-no-running-balance.meta.json"
+    },
+    {
+      "id": "17-multicurrency-sgd-and-mixed-ccy-trap",
+      "currency": "SGD",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "sgd_prefix",
+        "mixed_currency_trap"
+      ],
+      "pdf": "corpus/17-multicurrency-sgd-and-mixed-ccy-trap/17-multicurrency-sgd-and-mixed-ccy-trap.pdf",
+      "csv": "corpus/17-multicurrency-sgd-and-mixed-ccy-trap/17-multicurrency-sgd-and-mixed-ccy-trap.golden.csv",
+      "qbo": "corpus/17-multicurrency-sgd-and-mixed-ccy-trap/17-multicurrency-sgd-and-mixed-ccy-trap.golden.qbo",
+      "meta": "corpus/17-multicurrency-sgd-and-mixed-ccy-trap/17-multicurrency-sgd-and-mixed-ccy-trap.meta.json"
+    },
+    {
+      "id": "18-cross-month-continuity-and-dedup",
+      "currency": "USD",
+      "pages": 2,
+      "transactions": 4,
+      "quirks_tested": [
+        "month_continuity",
+        "overlap_dedup"
+      ],
+      "pdf": "corpus/18-cross-month-continuity-and-dedup/18-cross-month-continuity-and-dedup.pdf",
+      "csv": "corpus/18-cross-month-continuity-and-dedup/18-cross-month-continuity-and-dedup.golden.csv",
+      "qbo": "corpus/18-cross-month-continuity-and-dedup/18-cross-month-continuity-and-dedup.golden.qbo",
+      "meta": "corpus/18-cross-month-continuity-and-dedup/18-cross-month-continuity-and-dedup.meta.json"
+    },
+    {
+      "id": "19-qbo-sgml-escaping-and-fitid-bounds",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "sgml_escaping",
+        "fitid_bounds"
+      ],
+      "pdf": "corpus/19-qbo-sgml-escaping-and-fitid-bounds/19-qbo-sgml-escaping-and-fitid-bounds.pdf",
+      "csv": "corpus/19-qbo-sgml-escaping-and-fitid-bounds/19-qbo-sgml-escaping-and-fitid-bounds.golden.csv",
+      "qbo": "corpus/19-qbo-sgml-escaping-and-fitid-bounds/19-qbo-sgml-escaping-and-fitid-bounds.golden.qbo",
+      "meta": "corpus/19-qbo-sgml-escaping-and-fitid-bounds/19-qbo-sgml-escaping-and-fitid-bounds.meta.json"
+    },
+    {
+      "id": "20-password-protected-pdf-header",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "encrypted_pdf",
+        "password_required"
+      ],
+      "pdf": "corpus/20-password-protected-pdf-header/20-password-protected-pdf-header.pdf",
+      "csv": "corpus/20-password-protected-pdf-header/20-password-protected-pdf-header.golden.csv",
+      "qbo": "corpus/20-password-protected-pdf-header/20-password-protected-pdf-header.golden.qbo",
+      "meta": "corpus/20-password-protected-pdf-header/20-password-protected-pdf-header.meta.json"
     }
   ]
 }

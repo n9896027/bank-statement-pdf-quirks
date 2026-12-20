@@ -1,0 +1,24 @@
+{
+  "id": "14-ca-au-dualcol-multiline-rollover",
+  "title": "Synthetic Case 14 - Canadian business chequing",
+  "bank_style": "Canadian business chequing",
+  "account_id": "SYN-CAD-0014",
+  "account_type": "CHECKING",
+  "currency": "CAD",
+  "decimals": 2,
+  "period_start": "2025-12-20",
+  "period_end": "2026-01-19",
+  "opening_minor": 500000,
+  "deposits_minor": 101610,
+  "withdrawals_minor": 31875,
+  "closing_minor": 569735,
+  "transaction_count": 4,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "dual_columns",
+    "merchant_continuation",
+    "year_rollover"
+  ],
+  "synthetic_only": true
+}

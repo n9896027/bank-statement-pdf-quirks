@@ -1,0 +1,6 @@
+# Preserve PDF xref offsets and deterministic fixture bytes across checkouts.
+*.pdf binary
+*.csv text eol=lf
+*.qbo text eol=lf
+*.json text eol=lf
+*.html text eol=lf

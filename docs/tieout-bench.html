@@ -1,215 +1,317 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bank statement tie-out, in integer cents</title>
-<meta name="description" content="Check opening + deposits − withdrawals against the closing balance in integer minor units. Twelve synthetic fixtures included. Nothing is uploaded.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Statement tie-out | Bank Statement PDF Quirks</title>
 <style>
-  :root { color-scheme: light; }
-  body { margin: 0; font: 16px/1.45 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; background: #f3f0e8; color: #1c1915; }
-  main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-  h1 { font-size: 1.75rem; line-height: 1.15; margin: 0 0 0.6rem; }
-  p { margin: 0.6rem 0; }
-  form { display: grid; gap: 0.75rem; margin: 1.25rem 0; }
-  label { display: grid; gap: 0.25rem; font-size: 0.92rem; }
-  input, select, button { font: inherit; color: inherit; }
-  input, select { background: #fffdf8; border: 1px solid #8a8175; border-radius: 2px; padding: 0.45rem 0.5rem; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-  button { background: #1f4d3a; color: #f3f0e8; border: 0; border-radius: 2px; padding: 0.55rem 0.8rem; cursor: pointer; }
-  button:focus, input:focus, select:focus { outline: 2px solid #1f4d3a; outline-offset: 2px; }
-  #out { background: #fffdf8; border: 1px solid #8a8175; padding: 0.9rem 1rem; min-height: 4.5rem; }
-  #out.bad { border-color: #8a2a1a; }
-  #out.ok { border-color: #1f4d3a; }
-  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; }
-  footer { margin-top: 1.5rem; font-size: 0.92rem; }
-  a { color: #1f4d3a; }
+:root{--ink:#182e29;--quiet:#51645d;--line:#d2d9d1;--paper:#fffefa;--green:#116149;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5ef;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{width:min(1160px,92%);margin:auto}
+header,footer,.flank,nav,.brand,.options{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:66px;border-bottom:1px solid #abbab1}
+.brand{font-size:15px;font-weight:650;letter-spacing:-.3px}
+.mark{width:26px;height:26px;background:repeating-linear-gradient(0deg,var(--green) 0 4px,transparent 4px 7px);border-left:7px solid var(--green)}
+.small,th,label,footer{font-size:13px;color:var(--quiet)}
+.tag,th{font:600 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.15px}
+#self{color:var(--green)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(34px,4vw,52px)/1.12 Georgia,serif;letter-spacing:-1.8px}
+h2{font-size:18px;letter-spacing:-.45px;font-weight:600}
+.intro{margin:24px 0 18px;align-items:end}
+.intro p{margin-top:7px;color:var(--quiet)}
+button,input,select{font:inherit;color:var(--ink);border:1px solid #b9c4bc;border-radius:5px;background:var(--paper);max-width:100%;min-width:0}
+input,select{padding:8px 10px;width:100%;margin-top:5px}
+select,button{cursor:pointer}
+button{padding:7px 13px;font-size:13px;font-weight:550}
+button:hover{border-color:var(--green);background:#e5eee8}
+:focus-visible{outline:3px solid #be7927;outline-offset:3px}
+.picker{width:min(385px,100%);font-weight:550}
+#fixture{font-size:15px;padding:11px}
+nav{justify-content:start;gap:8px;margin-bottom:22px}
+nav .tag{margin-right:10px;color:var(--quiet)}
+nav button{background:none;border-color:#cdd4cd}
+nav button span{font:12px var(--mono);margin-right:9px;color:var(--green)}
+nav button[aria-pressed=true]{border-color:var(--green);background:#e2eee6;color:var(--green)}
+section,aside{background:var(--paper);border:1px solid var(--line);border-radius:9px;min-width:0}
+section{padding:20px 24px}
+.options{gap:9px}
+.options select,.options input{width:auto;margin:0 0 0 5px;padding:5px 7px}
+.options input{width:56px}
+#reset{padding:5px 12px}
+.equation{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:15px;align-items:center;margin:15px 0}
+.equation b{font:22px var(--mono);color:var(--quiet)}
+.equation label{min-width:0}
+.equation input{font:500 22px/1.45 var(--mono);text-align:right;background:#fafaf6}
+.equation small{display:block;text-align:right;padding:6px 4px 0;font:12px var(--mono);overflow-wrap:anywhere}
+#out{background:#e7f3eb;color:#15513d;padding:12px 16px;border-left:3px solid #287452;border-radius:3px;overflow-wrap:anywhere}
+#out.bad{background:#fceee5;color:#8e361e;border-color:#b14827}
+#residual{font:600 15px var(--mono)}
+.lower{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:18px;margin:18px 0 16px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:16px;font-size:13px}
+th,td{text-align:left;padding:10px 0;border-bottom:1px solid #e1e5dd;overflow-wrap:anywhere}
+th:first-child{width:20%}
+th:last-child{width:23%}
+td:first-child,td:last-child{font:13px var(--mono)}
+td:last-child,th:last-child{text-align:right}
+td:nth-child(2){padding:8px}
+th:nth-child(2){padding-left:8px}
+tr:last-child td{border:0}
+.credit{color:var(--green)}
+.flag{color:#944022;background:#fff2e9}
+aside{padding:23px 25px;color:#f3f6e9;background:#153f36;border-color:#153f36;overflow-wrap:anywhere}
+aside .tag{color:#add8bf}
+aside h2{font:26px/1.2 Georgia,serif;margin:12px 0 10px}
+aside p{font-size:14px;color:#e2ede7}
+aside button{margin-top:17px;background:#f3f6e9}
+pre{white-space:pre-wrap;font:13px/1.65 var(--mono);margin:16px 0 0;color:#c2e8cf;border-top:1px solid #487066;padding-top:13px}
+footer{padding:14px 0 18px;border-top:1px solid var(--line)}
+@media(max-width:850px){
+  header{height:auto;padding:14px 0}.lower{grid-template-columns:1fr}
+  .equation{grid-template-columns:1fr 1fr;gap:12px}.equation b{display:none}
+  .equation input{font-size:17px}section,aside{padding:16px}
+  td:first-child,td:last-child{font-size:11px}th{letter-spacing:0}
+  nav .tag{width:100%}nav button{font-size:12px;padding:7px}
+}
+@media(max-width:460px){.equation{grid-template-columns:1fr}.options{gap:6px}th:first-child{width:25%}th:last-child{width:25%}}
 </style>
 </head>
 <body>
+<header><div class="brand"><span class="mark" aria-hidden="true"></span>Bank Statement PDF Quirks</div><span id="self" class="tag"></span></header>
 <main>
-  <h1>Bank statement tie-out, in integer cents</h1>
-  <p>Type the four totals printed on a statement. This page converts each amount to an integer in minor units and checks one identity:</p>
-  <p><code>opening + deposits − withdrawals = closing</code></p>
-  <p>The twelve presets are synthetic fixtures from the bank-statement PDF corpus. Account numbers in that corpus are fictional. This page does not read a PDF, and it does not send the numbers anywhere.</p>
-
-  <form id="form">
-    <label>Fixture
-      <select id="fixture"></select>
-    </label>
-    <div class="row">
-      <label>Decimals
-        <input id="decimals" inputmode="numeric" value="2">
-      </label>
-      <label>Grouping
-        <select id="grouping">
-          <option value="us" selected>1,234.56</option>
-          <option value="eu">1.234,56</option>
-        </select>
-      </label>
+  <div class="flank intro">
+    <div><h1>Statement tie-out</h1><p>Edit the four totals to check the closing balance in integer minor units.</p></div>
+    <label class="picker">Synthetic statement<select id="fixture"></select></label>
+  </div>
+  <nav aria-label="Featured cases"><span class="tag">Test cases</span></nav>
+  <section aria-label="Reconciliation">
+    <div class="flank">
+      <h2 id="period"></h2>
+      <div class="options">
+        <label>Decimals<input type="number" min="0" max="6" id="decimals" value="2"></label>
+        <label>Format<select id="grouping"><option value="us">1,234.56</option><option value="eu">1.234,56</option></select></label>
+        <button id="reset">Reset totals</button>
+      </div>
     </div>
-    <div class="row">
-      <label>Opening
-        <input id="opening" autocomplete="off" value="15,000.00">
-      </label>
-      <label>Deposits
-        <input id="deposits" autocomplete="off" value="13,150.50">
-      </label>
+    <div class="equation">
+      <label>Opening<input id="opening" autocomplete="off"><small></small></label><b>+</b>
+      <label>Deposits<input id="deposits" autocomplete="off"><small></small></label><b>−</b>
+      <label>Withdrawals<input id="withdrawals" autocomplete="off"><small></small></label><b>=</b>
+      <label>Closing<input id="closing" autocomplete="off"><small></small></label>
     </div>
-    <div class="row">
-      <label>Withdrawals
-        <input id="withdrawals" autocomplete="off" value="4,571.00">
-      </label>
-      <label>Closing
-        <input id="closing" autocomplete="off" value="23,579.50">
-      </label>
-    </div>
-    <button type="submit">Check the identity</button>
-  </form>
-
-  <div id="out" role="status"></div>
-
-  <footer>
-    <p id="self"></p>
-    <p>Metadata on the PDF itself (author, XMP, earlier <code>%%EOF</code> revisions) is a separate check: <a href="https://picily.com/tools/pdf-bank-statement-inspector/">Picily PDF inspector</a>. It does not export QBO.</p>
-    <p>Regenerate the fixtures and re-check every golden CSV with <code>npm test</code> in <a href="https://github.com/n9896027/bank-statement-pdf-quirks">bank-statement-pdf-quirks</a>.</p>
-  </footer>
+    <div class="flank" id="out" role="status"><strong id="status"></strong><span id="residual"></span></div>
+  </section>
+  <div class="lower">
+    <section>
+      <div class="flank"><h2 id="ledger">Reference ledger</h2><span class="small" id="count"></span></div>
+      <table aria-labelledby="ledger">
+        <thead><tr><th>Date</th><th>Description</th><th id="amount">Amount</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <aside>
+      <div class="tag" id="case"></div><h2 id="title"></h2><p id="note"></p>
+      <pre id="evidence"></pre><button id="action" hidden></button>
+    </aside>
+  </div>
 </main>
+<footer><span>Offline worksheet · No uploads or storage</span><span>All entries are synthetic. The worksheet uses embedded data and does not open PDFs.</span></footer>
+<script id="presets" type="application/json">[
+{"id":"01-year-rollover-dec-jan","currency":"USD","decimals":2,"period":["2025-12-16","2026-01-15"],"totals":[1500000,1315050,457100,2357950],"rows":[["2025-12-28","STRIPE PAYOUT MERCH-8812",425050],["2025-12-30","AWS CLOUD SERVICES US-EAST",-112075],["2026-01-02","ACME CLIENT WIRE INV-904",890000],["2026-01-05","GUSTO PAYROLL TAX DEBIT",-345025]]},
+{"id":"02-unsigned-section-headers","currency":"USD","decimals":2,"period":["2026-02-01","2026-02-28"],"totals":[2845010,946090,423500,3367600],"rows":[["2026-02-03","MERCHANT BATCH DEPOSIT 4401",612000],["2026-02-11","CUSTOMER ACH REMITTANCE INV-221",334090],["2026-02-14","OFFICE LEASE COMMERCIAL PMT",-420000],["2026-02-22","MONTHLY TREASURY SERVICE FEE",-3500]]},
+{"id":"03-dual-debit-credit-columns","currency":"GBP","decimals":2,"period":["2026-03-01","2026-03-31"],"totals":[920045,514075,143520,1290600],"rows":[["2026-03-04","FASTER PMT CLIENT ALPHA LTD",450000],["2026-03-04","DD CLOUDFLARE LONDON",-18520],["2026-03-12","BP LEGAL COUNSEL LLP",-125000],["2026-03-25","CR VAT REFUND HMRC",64075]]},
+{"id":"04-trailing-minus-signs","currency":"USD","decimals":2,"period":["2026-04-01","2026-04-30"],"totals":[500000,325000,246500,578500],"rows":[["2026-04-03","CLIENT RETAINER ACH DEPOSIT",325000],["2026-04-08","SOFTWARE SUBSCRIPTION DEBIT",-124560],["2026-04-15","WIRE TRANSFER FEE ADJUSTMENT",-32000],["2026-04-24","EQUIPMENT VENDOR ACH",-89940]]},
+{"id":"05-multiline-ach-swift-memos","currency":"USD","decimals":2,"period":["2026-05-01","2026-05-31"],"totals":[4100000,1450000,1303550,4246450],"rows":[["2026-05-04","FEDWIRE CREDIT ORIG: HELIOS SUPPLY AG REF 20260503-8821 VALUE 05/03/2026",1450000],["2026-05-11","ACH DEBIT ORIG CO NAME: VANGUARD PAYROLL CO ENTRY DESCR: PAYROLL EFF DATE 05/10/2026 TRACE 091000019283746",-982550],["2026-05-19","SWIFT OUTBOUND BENEFICIARY: NORDIC DESIGN GMBH INV 05/15/2026 FEE INCLUDED",-321000]]},
+{"id":"06-uae-bilingual-mixed-headers","currency":"AED","decimals":2,"period":["2026-06-01","2026-06-30"],"totals":[8500000,2400000,3336100,7563900],"rows":[["2026-06-03","UAEFTS INWARD REMITTANCE DUBAI TRADING LLC",2400000],["2026-06-09","DEWA UTILITY AUTOPAY REF 882104",-185050],["2026-06-18","UAEFTS TRANSFER FEE + 5% VAT",-1050],["2026-06-27","WPS SALARY DISBURSEMENT JUNE",-3150000]]},
+{"id":"07-running-balance-trap-rows","currency":"USD","decimals":2,"period":["2026-07-01","2026-07-31"],"totals":[1200000,285000,214025,1270975],"rows":[["2026-07-05","SHOPIFY PAYOUT #7721",285000],["2026-07-12","UPS FREIGHT SHIPPING",-64025],["2026-07-20","META ADS BILLING",-150000]]},
+{"id":"08-brought-carried-forward-rows","currency":"AUD","decimals":2,"period":["2026-08-01","2026-08-31"],"totals":[1800000,715050,555050,1960000],"rows":[["2026-08-03","OSKO DEPOSIT SYDNEY RETAIL PTY",520000],["2026-08-10","BPAY ATO BAS PAYMENT",-310050],["2026-08-19","DIRECT ENTRY WAREHOUSE RENT",-245000],["2026-08-26","OSKO DEPOSIT MELBOURNE CLIENT",195050]]},
+{"id":"09-european-datev-comma-sh","currency":"EUR","decimals":2,"period":["2026-09-01","2026-09-30"],"totals":[1425075,485025,335050,1575050],"rows":[["2026-09-02","SEPA-UEBERWEISUNG KUNDE BERLIN GMBH RE-2026-88",485025],["2026-09-11","SEPA-LASTSCHRIFT HETZNER ONLINE GMBH",-125050],["2026-09-21","FINANZAMT UMSATZSTEUER VORAUSZAHLUNG",-210000]]},
+{"id":"10-multi-page-repeated-headers-footers","currency":"SGD","decimals":2,"period":["2026-10-01","2026-10-31"],"totals":[3000000,1160050,895050,3265000],"rows":[["2026-10-02","FAST CREDIT LION CITY LOGISTICS",750000],["2026-10-08","GIRO DEBIT SINGTEL BUSINESS",-42000],["2026-10-14","PAYNOW CORPORATE SUPPLIER ONE",-238050],["2026-10-21","FAST CREDIT MARINA VENTURES",410050],["2026-10-28","GIRO DEBIT CPF BOARD CONTRIBUTION",-615000]]},
+{"id":"11-fx-fee-split-subrows","currency":"EUR","decimals":2,"period":["2026-11-01","2026-11-30"],"totals":[650000,457500,15290,1092210],"rows":[["2026-11-03","CARD PURCHASE LINEAR APP SAN FRANCISCO (ORIG USD 120.00 @ 0.9200)",-11040],["2026-11-03","FX CONVERSION FEE FOR LINEAR APP",-110],["2026-11-12","INCOMING WIRE USD 5,000.00 CONVERTED @ 0.9150",457500],["2026-11-22","CARD PURCHASE FIGMA INC (ORIG USD 45.00 @ 0.9200)",-4140]]},
+{"id":"12-credit-card-inverted-polarity","currency":"USD","decimals":2,"period":["2026-12-01","2026-12-31"],"totals":[-145000,148500,122540,-119040],"rows":[["2026-12-02","AUTOPAY PAYMENT - THANK YOU",145000],["2026-12-06","DELTA AIR LINES TICKET 006-SYN-991",-68540],["2026-12-14","ANTHROPIC API CONSOLE USAGE",-42000],["2026-12-19","DELTA BAGGAGE FEE REFUND",3500],["2026-12-23","VERCEL PRO TEAM SUBSCRIPTION",-12000]]},
+{"id":"13-uk-three-col-sort-code-rollover","currency":"GBP","decimals":2,"period":["2025-12-16","2026-01-15"],"totals":[300000,200075,89995,410080],"rows":[["2025-12-29","FASTER PAYMENT WREN",124025],["2025-12-31","DIRECT DEBIT RENT",-89000],["2026-01-02","BACS CREDIT ALDER",76050],["2026-01-08","ACCOUNT FEE",-995]]},
+{"id":"14-ca-au-dualcol-multiline-rollover","currency":"CAD","decimals":2,"period":["2025-12-20","2026-01-19"],"totals":[500000,101610,31875,569735],"rows":[["2025-12-30","MAPLE PRINT VANCOUVER BC ORDER 28 DEC 2025",-23460],["2025-12-31","INTERAC CREDIT FIR",95000],["2026-01-02","HARBOUR SUPPLY TORONTO ON",-8415],["2026-01-02","EFT CREDIT SPRUCE",6610]]},
+{"id":"15-paypal-gross-fee-net-settlement","currency":"USD","decimals":2,"period":["2026-03-01","2026-03-31"],"totals":[30000,173050,155080,47970],"rows":[["2026-03-04","P41 SALE",125000],["2026-03-04","P41 FEE",-3655],["2026-03-11","P42 SALE",48050],["2026-03-11","P42 FEE",-1425],["2026-03-15","BANK PAYOUT",-150000]],"settlements":[{"date":"2026-03-04","ref":"P41","gross_minor":125000,"fee_minor":3655,"net_minor":121345},{"date":"2026-03-11","ref":"P42","gross_minor":48050,"fee_minor":1425,"net_minor":46625}]},
+{"id":"16-corporate-card-no-running-balance","currency":"USD","decimals":2,"period":["2026-04-01","2026-04-30"],"totals":[-80000,82050,57395,-55345],"rows":[["2026-04-02","AUTOPAY",80000],["2026-04-07","ATLAS HOSTING",-42050],["2026-04-10","ATLAS CREDIT",2050],["2026-04-14","CEDAR RAIL",-12345],["2026-04-21","WREN TAXI",-3000]],"running_balance_printed":false,"printed_section_totals_minor":[-80000,40000,15345]},
+{"id":"17-multicurrency-sgd-and-mixed-ccy-trap","currency":"SGD","decimals":2,"period":["2026-05-01","2026-05-31"],"totals":[200000,68540,25425,243115],"rows":[["2026-05-04","FAST CREDIT PIER",68540],["2026-05-08","GIRO UTILITIES",-15525],["2026-05-19","PAYNOW STUDIO",-9900]],"mixed_currency_trap":{"action":"reject_merge","ledger_currency":"SGD","foreign_currency":"USD","foreign_amount_minor":7500,"foreign_description":"WIRE CREDIT"}},
+{"id":"18-cross-month-continuity-and-dedup","currency":"USD","decimals":2,"period":["2026-01-01","2026-02-28"],"totals":[100000,120500,57525,162975],"rows":[["2026-01-12","J01 CLIENT WIRE",82500],["2026-01-31","J02 FREIGHT",-12525],["2026-02-02","F01 SALES BATCH",38000],["2026-02-14","F02 LEASE",-45000]],"continuity":{"january_closing_minor":169975,"february_opening_minor":169975,"broken_opening_minor":169976,"duplicate_reference":"J02","raw_residual_minor":-12525}},
+{"id":"19-qbo-sgml-escaping-and-fitid-bounds","currency":"USD","decimals":2,"period":["2026-06-01","2026-06-30"],"totals":[90000,500,3998,86502],"rows":[["2026-06-05","PINE & CO \u003cEAST> \"A\"",-1999],["2026-06-05","PINE & CO \u003cEAST> \"B\"",-1999],["2026-06-08","CREDIT \u003cRETURN> & HANDLING",500]],"fitid_max_length":32,"encoded":"\u003cMEMO>PINE &amp; CO &lt;EAST&gt; &quot;A&quot;\u003c/MEMO>","fitids":["20260605-2E39B960CDD6-1","20260605-82F4A5B27B33-2","20260608-BDE883F3EE2B-1"]},
+{"id":"20-password-protected-pdf-header","currency":"USD","decimals":2,"period":["2026-07-01","2026-07-31"],"totals":[150000,62540,9935,202605],"rows":[["2026-07-03","CEDAR INVOICE",62540],["2026-07-09","OFFICE SUPPLIES",-8735],["2026-07-21","WIRE FEE",-1200]],"encryption":{"filter":"Standard","revision":2,"cipher":"RC4-40","test_password":"statement-demo-2026"},"marker":"/Encrypt 7 0 R"}
+]</script>
 <script>
-var CASES = [
-  ["01-year-rollover-dec-jan", "USD", 2, false, 1500000, 1315050, 457100, 2357950],
-  ["02-unsigned-section-headers", "USD", 2, false, 2845010, 946090, 423500, 3367600],
-  ["03-dual-debit-credit-columns", "GBP", 2, false, 920045, 514075, 143520, 1290600],
-  ["04-trailing-minus-signs", "USD", 2, false, 500000, 325000, 246500, 578500],
-  ["05-multiline-ach-swift-memos", "USD", 2, false, 4100000, 1450000, 1303550, 4246450],
-  ["06-uae-bilingual-mixed-headers", "AED", 2, false, 8500000, 2400000, 3336100, 7563900],
-  ["07-running-balance-trap-rows", "USD", 2, false, 1200000, 285000, 214025, 1270975],
-  ["08-brought-carried-forward-rows", "AUD", 2, false, 1800000, 715050, 555050, 1960000],
-  ["09-european-datev-comma-sh", "EUR", 2, true, 1425075, 485025, 335050, 1575050],
-  ["10-multi-page-repeated-headers-footers", "SGD", 2, false, 3000000, 1160050, 895050, 3265000],
-  ["11-fx-fee-split-subrows", "EUR", 2, false, 650000, 457500, 15290, 1092210],
-  ["12-credit-card-inverted-polarity", "USD", 2, false, -145000, 148500, 122540, -119040]
+"use strict";
+const cases = JSON.parse(document.getElementById("presets").textContent);
+const titles = [
+  "December to January", "Unsigned sections", "Debit and credit columns", "Trailing minus signs",
+  "Wrapped ACH and wire memos", "Bilingual headers", "Daily balance rows", "Page carryovers",
+  "DATEV decimal comma", "Repeated page headers", "FX and fee lines", "Card polarity",
+  "UK sort code and rollover", "Canadian merchant lines", "PayPal settlement", "Card section totals",
+  "Mixed currencies", "Cross-month duplicates", "QBO escaping", "Encrypted PDF"
 ];
+const notes = [
+  "Assign the year from the period. The January rows belong to 2026 even though the first row falls in 2025.",
+  "Deposits and debits both print as positive amounts. The section heading determines the sign.",
+  "Use the active amount column to set the sign. The second payment on 4 March inherits the date above it.",
+  "A trailing minus and enclosing parentheses both indicate a debit in this layout.",
+  "Join indented memo lines to the previous posting. Ignore dates embedded in the reference.",
+  "Ignore the zero in the unused amount column. The header includes a placeholder for a right-to-left label.",
+  "Daily snapshots repeat balances. Only the three dated movements change the account.",
+  "Check the balance across the page break. Exclude both copies of the carried balance from the ledger.",
+  "Read the comma as a decimal separator. S marks a debit and H marks a credit in this fixture.",
+  "Remove page headings and fee notices before adding the five signed movements.",
+  "The original USD amounts are memo text. Post the separate EUR fee and exclude the pending hold.",
+  "Invert the printed card signs once. A payment reduces the outstanding liability.",
+  "The sort code identifies a branch. Keep it separate from the account and infer the year from the period.",
+  "The order date belongs to the merchant memo. Keep both entries on 2 January as separate postings.",
+  "Split each sale into a gross credit and a fee debit. The net is a check value, never a third posting.",
+  "The card prints section totals without running balances. Invert the three sections to check the amount due.",
+  "Keep the USD wallet separate. Adding its wire to this SGD ledger would mix two units.",
+  "February repeats the last January debit. Match the bank reference, date and amount before removing the second copy.",
+  "Two identical charges have distinct FITIDs. The QBO memo preserves punctuation with SGML entities.",
+  "The trailer points to a Standard security dictionary. Detect encryption before reading the page stream."
+];
+const $ = id => document.getElementById(id);
+const fields = [...document.querySelectorAll(".equation input")];
+const selector = $("fixture");
+const action = $("action");
+let index = 17;
+let duplicate = false;
+let previousFormat = "us";
+const number = i => String(i + 1).padStart(2, "0");
 
-function toMinor(raw, decimals, european) {
-  var s = String(raw).trim().replace(/[\s\u00a0]/g, "");
-  if (!s) throw new Error("Enter an amount.");
-  var sign = 1;
-  if (s.charAt(0) === "(" && s.charAt(s.length - 1) === ")") {
-    sign = -1;
-    s = s.slice(1, -1);
-  }
-  if (s.charAt(s.length - 1) === "-") {
-    sign = -1;
-    s = s.slice(0, -1);
-  } else if (s.charAt(0) === "-") {
-    sign = -1;
-    s = s.slice(1);
-  } else if (s.charAt(0) === "+") {
-    s = s.slice(1);
-  }
-  if (european) s = s.replace(/\./g, "").replace(",", ".");
-  else s = s.replace(/,/g, "");
-  if (!/^\d+(\.\d+)?$/.test(s)) throw new Error("Cannot read this amount: " + raw);
-  var parts = s.split(".");
-  var whole = parts[0];
-  var frac = parts[1] || "";
-  if (frac.length > decimals) throw new Error("Too many decimal places in " + raw);
-  while (frac.length < decimals) frac += "0";
-  var scale = 10n ** BigInt(decimals);
-  var minor = BigInt(whole) * scale + BigInt(frac || "0");
-  return sign < 0 ? -minor : minor;
+function format(value, digits = 2, eu = false) {
+  const n = BigInt(value);
+  const abs = n < 0n ? -n : n;
+  const scale = 10n ** BigInt(digits);
+  const whole = String(abs / scale).replace(/\B(?=(\d{3})+(?!\d))/g, eu ? "." : ",");
+  return (n < 0n ? "-" : "") + whole + (digits ? (eu ? "," : ".") + String(abs % scale).padStart(digits, "0") : "");
 }
-
-function formatMinor(minor, decimals, european) {
-  var neg = minor < 0n;
-  var v = neg ? -minor : minor;
-  var scale = 10n ** BigInt(decimals);
-  var whole = (v / scale).toString();
-  var frac = (v % scale).toString();
-  while (frac.length < decimals) frac = "0" + frac;
-  var grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, european ? "." : ",");
-  var body = decimals === 0 ? grouped : grouped + (european ? "," : ".") + frac;
-  return neg ? "-" + body : body;
+function parse(raw, digits, eu) {
+  let text = raw.trim();
+  if (/^\(.+\)$/.test(text)) text = "-" + text.slice(1, -1);
+  else if (text.endsWith("-")) text = "-" + text.slice(0, -1);
+  if (eu) text = text.replace(/[.,]/g, mark => mark === "." ? "," : ".");
+  if (!/^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(text)) throw Error("Check the amount and separator format.");
+  const [whole, fraction = ""] = text.replaceAll(",", "").split(".");
+  if (fraction.length > digits) throw Error("Too many decimal places.");
+  return BigInt(whole + fraction.padEnd(digits, "0"));
 }
-
-function fill(row) {
-  document.getElementById("decimals").value = String(row[2]);
-  document.getElementById("grouping").value = row[3] ? "eu" : "us";
-  document.getElementById("opening").value = formatMinor(BigInt(row[4]), row[2], row[3]);
-  document.getElementById("deposits").value = formatMinor(BigInt(row[5]), row[2], row[3]);
-  document.getElementById("withdrawals").value = formatMinor(BigInt(row[6]), row[2], row[3]);
-  document.getElementById("closing").value = formatMinor(BigInt(row[7]), row[2], row[3]);
+function precision() {
+  if (!/^[0-6]$/.test($("decimals").value)) throw Error("Choose 0 to 6 decimal places.");
+  return Number($("decimals").value);
 }
-
-var select = document.getElementById("fixture");
-var custom = document.createElement("option");
-custom.value = "custom";
-custom.textContent = "Custom totals";
-select.appendChild(custom);
-CASES.forEach(function (row, i) {
-  var opt = document.createElement("option");
-  opt.value = String(i);
-  opt.textContent = row[0] + " (" + row[1] + ")";
-  select.appendChild(opt);
-});
-select.value = "0";
-fill(CASES[0]);
-select.addEventListener("change", function () {
-  if (select.value === "custom") return;
-  fill(CASES[Number(select.value)]);
-  run();
-});
-
 function run() {
-  var out = document.getElementById("out");
-  var decimals = Number(document.getElementById("decimals").value);
-  if (!Number.isInteger(decimals) || decimals < 0 || decimals > 6) {
-    out.className = "bad";
-    out.textContent = "Decimals must be a whole number from 0 to 6.";
-    return;
-  }
-  var european = document.getElementById("grouping").value === "eu";
+  fields.forEach(field => field.nextElementSibling.textContent = "");
   try {
-    var opening = toMinor(document.getElementById("opening").value, decimals, european);
-    var deposits = toMinor(document.getElementById("deposits").value, decimals, european);
-    var withdrawals = toMinor(document.getElementById("withdrawals").value, decimals, european);
-    var closing = toMinor(document.getElementById("closing").value, decimals, european);
-    var delta = opening + deposits - withdrawals - closing;
-    var lines = [
-      "Opening " + opening.toString(),
-      "Deposits " + deposits.toString(),
-      "Withdrawals " + withdrawals.toString(),
-      "Closing " + closing.toString(),
-      "Residual " + delta.toString() + " minor units"
-    ];
-    if (delta === 0n) {
-      out.className = "ok";
-      lines.push("The period identity holds.");
-    } else {
-      out.className = "bad";
-      lines.push("The period identity does not hold. Do not import this statement until the residual is explained.");
-    }
-    out.innerText = lines.join("\n");
-  } catch (err) {
-    out.className = "bad";
-    out.textContent = err.message;
+    const digits = precision();
+    const values = fields.map(field => parse(field.value, digits, $("grouping").value === "eu"));
+    const [opening, deposits, withdrawals, closing] = values;
+    if (deposits < 0n || withdrawals < 0n) throw Error("Use positive deposit and withdrawal totals.");
+    const delta = opening + deposits - withdrawals - closing;
+    fields.forEach((field, i) => field.nextElementSibling.textContent = values[i] + " minor units");
+    $("status").textContent = delta === 0n ? "Balanced" : "Out of balance";
+    $("residual").textContent = "Residual  " + delta + " minor units";
+    $("out").classList.toggle("bad", delta !== 0n);
+  } catch (error) {
+    $("out").classList.add("bad");
+    $("status").textContent = "Invalid input";
+    $("residual").textContent = error.message;
   }
 }
-
-document.getElementById("form").addEventListener("submit", function (ev) {
-  ev.preventDefault();
-  document.getElementById("fixture").value = "custom";
+function render(i) {
+  index = i;
+  selector.value = String(i);
+  const c = cases[i], eu = i === 8;
+  $("grouping").value = previousFormat = eu ? "eu" : "us";
+  $("decimals").value = c.decimals;
+  const totals = c.totals.slice();
+  const rows = c.rows.slice();
+  if (duplicate) {
+    const repeated = rows.find(row => row[1].startsWith(c.continuity.duplicate_reference + " "));
+    rows.splice(2, 0, [...repeated, true]);
+    totals[2] -= repeated[2];
+  }
+  fields.forEach((field, k) => field.value = format(totals[k], c.decimals, eu));
+  $("period").textContent = c.currency + "   /   " + c.period.join("  –  ");
+  $("ledger").textContent = duplicate ? "Ledger with overlap" : "Reference ledger";
+  $("count").textContent = rows.length + " entries";
+  $("amount").textContent = c.currency;
+  const body = document.querySelector("tbody");
+  body.replaceChildren();
+  for (const [date, memo, value, copy] of rows) {
+    const tr = body.insertRow();
+    if (copy) tr.className = "flag";
+    tr.insertCell().textContent = date;
+    tr.insertCell().textContent = memo + (copy ? " · duplicate" : "");
+    const cell = tr.insertCell();
+    cell.textContent = (value > 0 ? "+" : "") + format(value, c.decimals, eu);
+    if (value > 0) cell.className = "credit";
+  }
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", String(b.value === selector.value)));
+  $("case").textContent = "Case " + number(i) + " / " + cases.length;
+  $("title").textContent = titles[i];
+  $("note").textContent = notes[i];
+  action.hidden = true;
+  const evidence = $("evidence");
+  evidence.textContent = c.id;
+  if (c.settlements) evidence.textContent = c.settlements.map(s =>
+    s.ref + "   " + format(s.gross_minor) + " − " + format(s.fee_minor) + " = " + format(s.net_minor)).join("\n");
+  if (c.printed_section_totals_minor) evidence.textContent = "Printed totals\n" + c.printed_section_totals_minor.map(v => format(v)).join("   /   ");
+  if (c.continuity) {
+    const link = c.continuity;
+    evidence.textContent = "Jan close   " + format(link.january_closing_minor) + "\nFeb open    " + format(link.february_opening_minor);
+    action.hidden = false;
+    action.textContent = duplicate ? "Remove duplicate" : "Replay duplicate";
+    action.onclick = () => { duplicate = !duplicate; render(i); };
+  }
+  if (c.mixed_currency_trap) {
+    const trap = c.mixed_currency_trap;
+    evidence.textContent = trap.foreign_description + "   " + trap.foreign_currency + " " + format(trap.foreign_amount_minor);
+    action.hidden = false;
+    action.textContent = "Try merging wallets";
+    action.onclick = () => {
+      if (trap.foreign_currency !== c.currency) evidence.textContent = "Merge blocked · " + c.currency + " and " + trap.foreign_currency + "\nLedger unchanged";
+    };
+  }
+  if (c.encoded) evidence.textContent = [c.encoded, ...c.fitids].join("\n");
+  if (c.encryption) evidence.textContent = "%PDF-1.4   " + c.marker + "\n" + c.encryption.cipher + " · Public test password\n" + c.encryption.test_password;
   run();
+}
+function choose(i) { duplicate = false; render(i); }
+cases.forEach((c, i) => {
+  selector.add(new Option(number(i) + "   " + titles[i] + "  ·  " + c.currency, String(i)));
+  if (i < 16) return;
+  const button = document.createElement("button");
+  const prefix = document.createElement("span");
+  prefix.textContent = number(i);
+  button.append(prefix, titles[i]);
+  button.value = String(i);
+  button.onclick = () => choose(i);
+  document.querySelector("nav").append(button);
 });
-
-var broken = CASES.filter(function (row) {
-  return BigInt(row[4]) + BigInt(row[5]) - BigInt(row[6]) !== BigInt(row[7]);
-});
-document.getElementById("self").textContent = broken.length
-  ? "Fixture check failed on " + broken.map(function (r) { return r[0]; }).join(", ")
-  : "Fixture check: 12/12 synthetic identities hold in integer minor units.";
-run();
+selector.onchange = () => choose(Number(selector.value));
+$("reset").onclick = () => choose(index);
+fields.forEach(field => field.oninput = run);
+$("decimals").oninput = run;
+$("grouping").onchange = () => {
+  try {
+    const digits = precision();
+    const values = fields.map(f => parse(f.value, digits, previousFormat === "eu"));
+    previousFormat = $("grouping").value;
+    fields.forEach((f, i) => f.value = format(values[i], digits, previousFormat === "eu"));
+  } catch {
+    $("grouping").value = previousFormat;
+  }
+  run();
+};
+const passed = cases.filter(c => {
+  const [a,b,d,e] = c.totals.map(BigInt);
+  return a + b - d === e;
+}).length;
+$("self").textContent = passed + " / " + cases.length + " fixtures balanced";
+choose(index);
 </script>
 </body>
 </html>

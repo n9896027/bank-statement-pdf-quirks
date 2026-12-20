@@ -1,0 +1,39 @@
+{
+  "id": "15-paypal-gross-fee-net-settlement",
+  "title": "Synthetic Case 15 - PayPal Business settlement",
+  "bank_style": "PayPal Business settlement",
+  "account_id": "SYN-USD-0015",
+  "account_type": "CHECKING",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-03-01",
+  "period_end": "2026-03-31",
+  "opening_minor": 30000,
+  "deposits_minor": 173050,
+  "withdrawals_minor": 155080,
+  "closing_minor": 47970,
+  "transaction_count": 5,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "gross_fee_net",
+    "fee_split"
+  ],
+  "settlements": [
+    {
+      "date": "2026-03-04",
+      "ref": "P41",
+      "gross_minor": 125000,
+      "fee_minor": 3655,
+      "net_minor": 121345
+    },
+    {
+      "date": "2026-03-11",
+      "ref": "P42",
+      "gross_minor": 48050,
+      "fee_minor": 1425,
+      "net_minor": 46625
+    }
+  ],
+  "synthetic_only": true
+}
