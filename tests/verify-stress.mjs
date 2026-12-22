@@ -1,3 +1,4 @@
+import { statementDate } from "../scripts/statement-fields.mjs";
 import assert from "node:assert/strict";
 
 // Read the actual Courier rows back from the printed PDF streams. No values
@@ -9,6 +10,7 @@ export function verifyStress(meta, pages, rows, cents) {
   let running = meta.opening_minor;
   for (const line of lines) {
     if (id === 27 && /^ {12}\S/.test(line)) {
+      assert.ok(parsed.length, "Orphaned memo continuation");
       parsed.at(-1)[1] += " " + line.trim();
       continue;
     }
@@ -19,11 +21,7 @@ export function verifyStress(meta, pages, rows, cents) {
     let date = fields.shift();
     if (id === 21) {
       fields.shift();
-      const monthDay = date.replace("/", "-");
-      const candidates = [meta.period_start, meta.period_end].map(s => s.slice(0, 5) + monthDay)
-        .filter(s => s >= meta.period_start && s <= meta.period_end);
-      assert.equal(candidates.length, 1);
-      date = candidates[0];
+      date = statementDate(date, meta.period_start, meta.period_end);
     }
     if (id === 28) {
       date = date.split(".").reverse().join("-");
@@ -36,14 +34,16 @@ export function verifyStress(meta, pages, rows, cents) {
     if (id === 28) {
       const column = line.indexOf(amount);
       assert.ok(column >= 40);
-      amount = (column < 53 ? "-" : "") + amount.replaceAll(".", "").replace(",", ".");
+      amount = (column < 53 ? "-" : "") + amount;
     }
-    if (id === 25) amount = (amount.endsWith(" DR") ? "-" : "") + amount.slice(0, -3);
-    const signed = value => cents(value.replace(/^\((.+)\)$/, "-$1").replace(/^(.+)-$/, "-$1").replace(/^\+/, ""));
-    const change = signed(amount);
+    if (id === 25) {
+      assert.match(amount, /^[\d,.]+ (DR|CR)$/);
+      amount = (amount.endsWith(" DR") ? "-" : "") + amount.slice(0, -3);
+    }
+    const change = cents(amount, id === 28);
     running += change;
-    if (id === 23 || id === 25) assert.equal(signed(fields.at(-1)) * (id === 25 ? -1 : 1), running);
-    parsed.push([date, name, change]);
+    if (id === 23 || id === 25) assert.equal(cents(fields.at(-1)) * (id === 25 ? -1 : 1), running);
+    parsed.push([statementDate(date, meta.period_start, meta.period_end), name, change]);
   }
   assert.deepEqual(parsed, rows.map(r => [r[0], r[1], Number(r[2])]), meta.id);
   if (id === 22) {

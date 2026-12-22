@@ -23,7 +23,7 @@
     "filter": "Standard",
     "revision": 2,
     "cipher": "RC4-40",
-    "test_password": "statement-demo-2026"
+    "instructions": "README.md#checks-beyond-a-zero-residual"
   },
   "synthetic_only": true
 }

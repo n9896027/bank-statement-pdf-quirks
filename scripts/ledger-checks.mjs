@@ -1,8 +1,10 @@
+import { minorUnits } from "./statement-fields.mjs";
+
 // A currency partition is required even when two different wallets sum to zero.
 export function sumLedger(currency, postings) {
   return postings.reduce((sum, row) => {
     if (row.currency !== currency) throw new Error("Mixed currencies");
-    return sum + BigInt(row.amount_minor);
+    return sum + minorUnits(row.amount_minor);
   }, 0n);
 }
 

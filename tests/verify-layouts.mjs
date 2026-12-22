@@ -1,3 +1,4 @@
+import { statementDate } from "../scripts/statement-fields.mjs";
 import { verifyStress } from "./verify-stress.mjs";
 import assert from "node:assert/strict";
 import { joinPeriods, sumLedger } from "../scripts/ledger-checks.mjs";
@@ -6,6 +7,22 @@ const sum = values => values.reduce((a, b) => a + b, 0);
 
 export function verifyLayout(meta, pages, rows, cents, qbo) {
   const id = meta.id.slice(0, 2);
+  if (["01", "02", "04"].includes(id)) {
+    const printed = [];
+    let polarity = 1;
+    for (const raw of pages.flat()) {
+      const line = raw.replace(/\\([()\\])/g, "$1");
+      if (["ELECTRONIC WITHDRAWALS", "Withdrawals and other debits", "Service fees"].includes(line)) polarity = -1;
+      if (!/^(?:\d{2}\/\d{2}(?:\/\d{2})?|Apr \d{2})  /.test(line)) continue;
+      const [day, name, amount] = line.split(/ {2,}/);
+      const shortDay = id === "02" ? day.slice(0, 5) : day.replace("Apr ", "04/");
+      const date = statementDate(shortDay, meta.period_start, meta.period_end);
+      if (id === "02") assert.equal(day.slice(6), date.slice(2, 4));
+      printed.push([date, name, polarity * cents(amount)]);
+    }
+    printed.sort((a, b) => a[0].localeCompare(b[0]));
+    assert.deepEqual(printed, rows.map(row => [row[0], row[1], Number(row[2])]));
+  }
   if (Number(id) < 13) return;
   const lines = pages.flat();
   const text = lines.join("\n");
@@ -18,7 +35,7 @@ export function verifyLayout(meta, pages, rows, cents, qbo) {
   const printed = lines.filter(line => /Opening|Closing|amount due/.test(line))
     .map(line => {
       const value = line.split(/ +/).at(-1).replace(/^U?S\$/, "");
-      return cents(meta.decimal_comma ? value.replaceAll(".", "").replace(",", ".") : value);
+      return cents(value, meta.decimal_comma);
     });
   const sign = meta.statement_sign_inverted ? -1 : 1;
   assert.equal(printed[0] * sign, meta.opening_minor);
@@ -48,8 +65,10 @@ export function verifyLayout(meta, pages, rows, cents, qbo) {
         continue;
       }
       const [day, month, year] = line.slice(0, dateWidth).trim().split(" ");
-      const date = (year ?? (month === "Dec" ? meta.period_start : meta.period_end).slice(0, 4))
-        + (month === "Dec" ? "-12-" : "-01-") + day;
+      assert.ok(month === "Dec" || month === "Jan");
+      const mm = month === "Dec" ? "12" : "01";
+      const date = statementDate(year ? [year, mm, day].join("-") : mm + "/" + day,
+        meta.period_start, meta.period_end);
       const end = uk ? 48 : 52;
       const debit = line.slice(38, end).trim();
       const credit = line.slice(end, 64).trim();
@@ -150,7 +169,7 @@ export function verifyLayout(meta, pages, rows, cents, qbo) {
     assert.doesNotMatch(qbo, /<EAST>|<RETURN>/);
   }
   if (id === "20") {
-    assert.equal(meta.encryption.test_password, "statement-demo-2026");
+    assert.equal(meta.encryption.instructions, "README.md#checks-beyond-a-zero-residual");
     assert.match(text, /CEDAR INVOICE +625\.40/);
     assert.match(text, /OFFICE SUPPLIES +-87\.35/);
   }

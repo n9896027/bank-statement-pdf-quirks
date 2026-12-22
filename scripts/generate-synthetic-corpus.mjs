@@ -7,6 +7,8 @@
  * Account identifiers and transactions are fictional. Brand names describe layout families.
  */
 
+import { csvText } from "./golden-csv.mjs";
+import { statementDate } from "./statement-fields.mjs";
 import { extendedCases } from "./extended-cases.mjs";
 import { demoSecurity } from "./pdf-security.mjs";
 import fs from "node:fs";
@@ -141,15 +143,7 @@ function makeFitId(accountId, dateIso, amountMinor, occIndex) {
   return `${dateIso.replace(/-/g, "")}-${hash}-${occIndex}`;
 }
 
-function csvEscape(val) {
-  const s = String(val);
-  if (/[",\n]/.test(s)) {
-    return `"${s.replace(/"/g, '""')}"`;
-  }
-  return s;
-}
-
-function buildGoldenCsv(spec) {
+export function buildGoldenCsv(spec) {
   const decimals = spec.decimals ?? 2;
   const header = [
     "date",
@@ -167,6 +161,8 @@ function buildGoldenCsv(spec) {
   const rows = [header];
 
   for (const tx of spec.transactions) {
+    if (statementDate(tx.date, spec.period_start, spec.period_end) !== tx.date) throw Error("Expected ISO date");
+    if (!Number.isSafeInteger(tx.amount_minor)) throw RangeError("Invalid posting amount");
     running += tx.amount_minor;
     const key = `${tx.date}|${tx.amount_minor}`;
     const occ = (occMap.get(key) ?? 0) + 1;
@@ -176,7 +172,7 @@ function buildGoldenCsv(spec) {
     rows.push(
       [
         tx.date,
-        csvEscape(tx.description),
+        csvText(tx.description),
         String(tx.amount_minor),
         formatMinorDecimal(tx.amount_minor, decimals, { signed: true }),
         String(running),
@@ -606,7 +602,7 @@ function defineSyntheticCases() {
             "------------------------------------------------------------------------",
             "DATE     DETAILS                        DEBIT      CREDIT       BALANCE",
             "01 Aug   BALANCE BROUGHT FORWARD                             18,000.00 CR",
-            "03 Aug   OSKO DEPOSIT SYDNEY RETAIL               5,200.00   23,200.00 CR",
+            "03 Aug   OSKO DEPOSIT SYDNEY RETAIL PTY           5,200.00   23,200.00 CR",
             "10 Aug   BPAY ATO BAS PAYMENT         3,100.50               20,099.50 CR",
             "10 Aug   BALANCE CARRIED FORWARD                             20,099.50 CR"
           ]),
@@ -617,7 +613,7 @@ function defineSyntheticCases() {
             "DATE     DETAILS                        DEBIT      CREDIT       BALANCE",
             "11 Aug   BALANCE BROUGHT FORWARD                             20,099.50 CR",
             "19 Aug   DIRECT ENTRY WAREHOUSE RENT  2,450.00               17,649.50 CR",
-            "26 Aug   OSKO DEPOSIT MELBOURNE CLNT              1,950.50   19,600.00 CR",
+            "26 Aug   OSKO DEPOSIT MELBOURNE CLIENT            1,950.50   19,600.00 CR",
             "31 Aug   CLOSING BALANCE                                     19,600.00 CR"
           ])
         ];
@@ -820,7 +816,9 @@ export function generateAll(emit = writeArtifact) {
     spec.withdrawals_minor = withdrawalsMinor;
     spec.closing_minor = spec.opening_minor + depositsMinor - withdrawalsMinor;
 
-    const base = `corpus/${spec.id}/${spec.id}`;
+    // Keep the public candidate ID stable while naming storage by document type.
+    const stem = spec.id.startsWith("20-") ? "20-encrypted-pdf-header" : spec.id;
+    const base = `corpus/${stem}/${stem}`;
 
     const pdfPages = spec.renderPages(spec);
     const pdfBuf = buildPdfDocument(pdfPages, spec.title, spec.checks?.encryption);
@@ -875,10 +873,10 @@ export function generateAll(emit = writeArtifact) {
       pages: pdfPages.length,
       transactions: spec.transactions.length,
       quirks_tested: spec.quirks_tested,
-      pdf: `corpus/${spec.id}/${spec.id}.pdf`,
-      csv: `corpus/${spec.id}/${spec.id}.golden.csv`,
-      qbo: `corpus/${spec.id}/${spec.id}.golden.qbo`,
-      meta: `corpus/${spec.id}/${spec.id}.meta.json`
+      pdf: `${base}.pdf`,
+      csv: `${base}.golden.csv`,
+      qbo: `${base}.golden.qbo`,
+      meta: `${base}.meta.json`
     });
   }
 

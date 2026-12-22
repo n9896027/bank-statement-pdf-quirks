@@ -7,7 +7,8 @@
  * 4. Proves exact-cent reconciliation using integer minor-unit arithmetic (zero floats).
  */
 
-import { parseCsvLine } from "../scripts/golden-csv.mjs";
+import { printedCents } from "../scripts/statement-fields.mjs";
+import { goldenRows } from "../scripts/golden-csv.mjs";
 import { verifyLayout } from "./verify-layouts.mjs";
 import { demoSecurity } from "../scripts/pdf-security.mjs";
 import assert from "node:assert/strict";
@@ -91,39 +92,43 @@ function verifyCatalog() {
   console.log("[PASS] Catalog schema verified: 55 banks (US:18, UK_EU:15, UAE_GCC:8, APAC_CA_AU:14).");
 }
 
-function verifyPdfBytes(pdfPath, expectedPages, encrypted) {
-  const buf = fs.readFileSync(pdfPath);
+// This verifier understands only this generator's uncompressed PDF 1.4 layout.
+// Use byte offsets, even when an object contains non-ASCII text.
+export function verifyPdfBytes(buf, expectedPages, encrypted = false) {
+  assert.ok(Buffer.isBuffer(buf) && Number.isSafeInteger(expectedPages) && expectedPages > 0);
   const text = buf.toString("latin1");
-
-  assert.ok(text.startsWith("%PDF-1.4\n"), `${pdfPath} must start with %PDF-1.4`);
-  assert.ok(text.trimEnd().endsWith("%%EOF"), `${pdfPath} must end with %%EOF`);
-
-  const startxrefMatch = /startxref\n(\d+)\n%%EOF\s*$/.exec(text);
-  assert.ok(startxrefMatch, `${pdfPath} missing valid startxref pointer`);
-  const xrefOffset = Number.parseInt(startxrefMatch[1], 10);
-  const sliceAtXref = buf.subarray(xrefOffset, xrefOffset + 5).toString("ascii");
-  assert.equal(
-    sliceAtXref,
-    "xref\n",
-    `${pdfPath} startxref offset ${xrefOffset} does not point to xref table`
-  );
-
-  assert.ok(text.includes("/Type /Catalog"), `${pdfPath} missing /Type /Catalog`);
-  assert.ok(
-    text.includes(`/Count ${expectedPages}`),
-    `${pdfPath} missing expected /Count ${expectedPages}`
-  );
-  const xref = text.slice(xrefOffset).split("\n");
-  const count = Number(xref[1].split(" ")[1]);
+  assert.ok(text.startsWith("%PDF-1.4\n"), "Invalid PDF header");
+  const pointer = /\nstartxref\n(\d+)\n%%EOF\n?$/.exec(text);
+  assert.ok(pointer, "Missing PDF trailer or EOF");
+  const offset = Number(pointer[1]);
+  assert.ok(Number.isSafeInteger(offset) && text.startsWith("xref\n", offset), "Invalid startxref");
+  const xref = text.slice(offset, pointer.index).split("\n");
+  assert.match(xref[1], /^0 \d+$/);
+  const count = Number(xref[1].slice(2));
+  assert.equal(count, 6 + 2 * expectedPages, "Unexpected object count");
+  assert.equal(xref.length, count + 4, "Invalid xref length");
   assert.equal(xref[2], "0000000000 65535 f ");
   assert.equal(xref[count + 2], "trailer");
+  const offsets = xref.slice(3, count + 2).map(entry => {
+    assert.match(entry, /^\d{10} 00000 n $/);
+    return Number(entry.slice(0, 10));
+  });
+  offsets.push(offset);
   const objects = [null];
   for (let i = 1; i < count; i++) {
-    const pos = Number(xref[i + 2].slice(0, 10));
-    assert.ok(text.startsWith(i + " 0 obj\n", pos), `Bad xref for object ${i}`);
-    objects.push(text.slice(pos, text.indexOf("\nendobj", pos)));
+    const start = offsets[i - 1], end = offsets[i];
+    assert.ok(start < end && text.startsWith(i + " 0 obj\n", start), "Bad xref entry");
+    const body = text.slice(start, end);
+    assert.ok(body.endsWith("\nendobj\n"), "Incomplete PDF object");
+    objects.push(body.slice(0, -8));
   }
+  assert.ok(objects[1].endsWith("<< /Type /Catalog /Pages 2 0 R >>"));
+  const pageRefs = Array.from({length: expectedPages}, (_, i) => (6 + i * 2) + " 0 R");
+  assert.ok(objects[2].endsWith("<< /Type /Pages /Kids [" + pageRefs.join(" ") +
+    "] /Count " + expectedPages + " >>"), "Invalid PDF page tree");
   const trailer = xref[count + 3];
+  assert.ok(trailer.startsWith("<< /Size " + count + " /Root 1 0 R "), "Invalid trailer size");
+  if (!encrypted) assert.ok(trailer.endsWith("/Info " + (count - 1) + " 0 R >>"));
   assert.equal(trailer.includes("/Encrypt"), encrypted);
   const security = encrypted ? demoSecurity() : null;
   if (encrypted) {
@@ -133,21 +138,32 @@ function verifyPdfBytes(pdfPath, expectedPages, encrypted) {
     assert.match(text, /\/Filter \/Standard \/V 1 \/R 2/);
     assert.doesNotMatch(text, /CEDAR INVOICE|625\.40|statement-demo-2026/);
   }
-  const pages = [];
-  for (const obj of objects.slice(1)) {
-    if (!obj.includes("/Type /Page ")) continue;
-    const n = Number(/\/Contents (\d+) 0 R/.exec(obj)[1]);
+  return pageRefs.map((ref, index) => {
+    const n = 5 + 2 * index;
+    const page = objects[n + 1];
+    assert.ok(page.includes("/Type /Page /Parent 2 0 R ") &&
+      page.endsWith("/Contents " + n + " 0 R >>"), "Invalid page content reference " + ref);
     const stream = objects[n];
-    const len = Number(/\/Length (\d+)/.exec(stream)[1]);
-    const start = stream.indexOf("\nstream\n") + 8;
-    assert.match(stream.slice(start + len), /^\n?endstream$/);
-    const bytes = Buffer.from(stream.slice(start, start + len), "latin1");
-    const content = (security ? security.transform(n, bytes) : bytes).toString();
-    assert.ok(content.startsWith("BT\n") && content.endsWith("\nET\n"), pdfPath);
-    pages.push([...content.matchAll(/^\((.*)\) Tj$/gm)].map(m => m[1]));
-  }
-  assert.equal(pages.length, expectedPages);
-  return pages;
+    const header = /^\d+ 0 obj\n<< \/Length (\d+) >>\nstream\n/.exec(stream);
+    assert.ok(header, "Invalid stream header");
+    const start = header[0].length;
+    const end = start + Number(header[1]);
+    assert.equal(stream.slice(end), encrypted ? "\nendstream" : "endstream", "Invalid stream length or end");
+    const bytes = Buffer.from(stream.slice(start, end), "latin1");
+    const content = new TextDecoder("utf-8", {fatal: true}).decode(security ? security.transform(n, bytes) : bytes);
+    assert.ok(content.startsWith("BT\n") && content.endsWith("\nET\n"), "Incomplete PDF text stream");
+    const ops = content.slice(3, -4).split("\n");
+    assert.equal(ops.length % 3, 0, "Incomplete PDF drawing operations");
+    const lines = [];
+    for (let j = 0; j < ops.length; j += 3) {
+      assert.match(ops[j], /^\/F[12] \d+ Tf$/);
+      assert.match(ops[j + 1], /^1 0 0 1 \d+ \d+ Tm$/);
+      const literal = /^\(((?:[^()\\]|\\[()\\])*)\) Tj$/.exec(ops[j + 2]);
+      assert.ok(literal, "Damaged PDF text literal");
+      lines.push(literal[1]);
+    }
+    return lines;
+  });
 }
 
 function verifyCase(entry) {
@@ -165,37 +181,17 @@ function verifyCase(entry) {
   for (const value of [meta.opening_minor, meta.closing_minor, meta.deposits_minor, meta.withdrawals_minor]) {
     assert.ok(Number.isSafeInteger(value));
   }
-  const pages = verifyPdfBytes(pdfPath, meta.page_count, entry.id.startsWith("20-"));
+  const pages = verifyPdfBytes(fs.readFileSync(pdfPath), meta.page_count, entry.id.startsWith("20-"));
 
   // 2. Golden CSV integer minor-unit reconciliation
-  const csvLines = fs
-    .readFileSync(csvPath, "utf8")
-    .trim()
-    .split(/\r?\n/);
-  const headers = parseCsvLine(csvLines[0]);
-  assert.deepEqual(headers, [
-    "date",
-    "description",
-    "amount_minor",
-    "amount_decimal",
-    "running_balance_minor",
-    "running_balance_decimal",
-    "fitid",
-    "type"
-  ]);
-
-  const txLines = csvLines.slice(1);
-  assert.equal(txLines.length, meta.transaction_count, `${entry.id} CSV row count mismatch`);
-
+  const rows = goldenRows(fs.readFileSync(csvPath, "utf8"), meta);
   let depositsMinor = 0;
   let withdrawalsMinor = 0;
   let running = meta.opening_minor;
   const csvFitIds = [];
   const csvAmounts = [];
 
-  for (const rawLine of txLines) {
-    const cols = parseCsvLine(rawLine);
-    assert.equal(cols.length, headers.length);
+  for (const cols of rows) {
     assert.ok(cols[0] >= meta.period_start && cols[0] <= meta.period_end);
     assert.match(cols[2], /^-?\d+$/);
     assert.match(cols[4], /^-?\d+$/);
@@ -241,7 +237,6 @@ function verifyCase(entry) {
 
   assert.ok(qboText.includes(`<CURDEF>${meta.currency}</CURDEF>`));
   assert.ok(qboText.includes(`<ACCTID>${meta.account_id}</ACCTID>`));
-  const rows = txLines.map(parseCsvLine);
   assert.deepEqual([...qboText.matchAll(/<DTPOSTED>(\d{8})\d{6}<\/DTPOSTED>/g)].map(m => m[1]),
     rows.map(row => row[0].replaceAll("-", "")));
   assert.deepEqual([...qboText.matchAll(/<TRNTYPE>([A-Z]+)<\/TRNTYPE>/g)].map(m => m[1]),
@@ -255,7 +250,7 @@ function verifyCase(entry) {
     });
     assert.deepEqual(names, rows.map(r => field === "NAME" ? r[1].slice(0, 32) : r[1]));
   }
-  verifyLayout(meta, pages, rows, raw => decimalStringToMinor(raw.replaceAll(",", ""), meta.decimals), qboText);
+  verifyLayout(meta, pages, rows, printedCents, qboText);
 
   const trnAmtMatches = [...qboText.matchAll(/<TRNAMT>([^<\n]+)/g)].map((m) =>
     decimalStringToMinor(m[1], meta.decimals)
@@ -294,4 +289,4 @@ function main() {
   );
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) main();

@@ -2,47 +2,27 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join, resolve } from "node:path";
-import { parseCsvLine } from "../scripts/golden-csv.mjs";
+import { goldenRows } from "../scripts/golden-csv.mjs";
+import { parseQbo } from "../scripts/qbo.mjs";
+import { minorUnits } from "../scripts/statement-fields.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = file => readFileSync(file, "utf8");
 const desktop = "https://statementlocal.app/download/";
 const pct = (n, total) => Number((100 * n / total).toFixed(2));
 
-function minor(value) {
-  const match = /^([+-]?)(\d+)(?:\.(\d{1,2}))?$/.exec(value);
-  if (!match) throw Error("Invalid two-decimal amount");
-  return BigInt(match[1] + match[2] + (match[3] ?? "").padEnd(2, "0"));
-}
-
-// The fixture dialect uses explicit aggregate end tags. Accept either closed
-// leaves or OFX 1.x leaves terminated by a newline or the next tag.
-function leaf(text, tag) {
-  const matches = [...text.matchAll(new RegExp("<" + tag + ">([^<\\r\\n]+)", "gi"))];
-  if (matches.length !== 1) throw Error("Expected one " + tag);
-  return matches[0][1].trim();
-}
-
 export function score(meta, expected, qbo) {
-  const blocks = [...qbo.matchAll(/<STMTTRN>([\s\S]*?)<\/STMTTRN>/gi)];
-  if (blocks.length !== (qbo.match(/<STMTTRN>/gi) || []).length) throw Error("Incomplete posting");
-  const rows = blocks.map(([, block]) => {
-    const posted = leaf(block, "DTPOSTED");
-    if (!/^\d{8}(?:\d{6}(?:\.\d+)?)?(?:\[[^\]]+\])?$/.test(posted)) throw Error("Invalid posting date");
-    return {
-      date: posted.slice(0, 8),
-      amount: minor(leaf(block, "TRNAMT")),
-      type: leaf(block, "TRNTYPE"),
-    };
-  });
+  if (!expected.length) throw Error("Empty reference ledger");
+  const statement = parseQbo(qbo);
+  const rows = statement.rows;
   const total = Math.max(expected.length, rows.length);
   const count = test => rows.filter((row, i) => expected[i] && test(row, expected[i])).length;
   const dates = count((r, e) => r.date === e[0].replaceAll("-", ""));
-  const amounts = count((r, e) => r.amount === BigInt(e[2]));
-  const polarity = count((r, e) => r.type === e[7] && (r.amount < 0n) === (BigInt(e[2]) < 0n));
-  const delta = rows.reduce((sum, row) => sum + row.amount, BigInt(meta.opening_minor)) - BigInt(meta.closing_minor);
-  const currency = leaf(qbo, "CURDEF") === meta.currency;
-  const closing = minor(leaf(qbo, "BALAMT")) === BigInt(meta.closing_minor);
+  const amounts = count((r, e) => r.amount === minorUnits(e[2]));
+  const polarity = count((r, e) => r.type === e[7] && (r.amount < 0n) === (minorUnits(e[2]) < 0n));
+  const delta = rows.reduce((sum, row) => sum + row.amount, minorUnits(meta.opening_minor)) - minorUnits(meta.closing_minor);
+  const currency = statement.currency === meta.currency;
+  const closing = statement.closing === minorUnits(meta.closing_minor);
   const balanced = currency && closing && delta === 0n;
   return {
     total, actual: rows.length, dates, polarity, amounts, currency, closing,
@@ -58,10 +38,7 @@ export function benchmark(input) {
   }
   const cases = manifest.cases.map(entry => {
     const meta = JSON.parse(read(join(root, entry.meta)));
-    const rows = read(join(root, entry.csv)).trim().split(/\r?\n/).slice(1).map(parseCsvLine);
-    if (!rows.length || rows.length !== meta.transaction_count || meta.decimals !== 2) {
-      throw Error("Invalid reference for " + entry.id);
-    }
+    const rows = goldenRows(read(join(root, entry.csv)), meta);
     const ref = { id: entry.id, unit: meta.currency, expected: rows.length };
     try {
       const file = input ? join(input, entry.id + ".qbo") : join(root, entry.qbo);

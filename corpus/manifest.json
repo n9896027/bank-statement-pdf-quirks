@@ -284,10 +284,10 @@
         "encrypted_pdf",
         "password_required"
       ],
-      "pdf": "corpus/20-password-protected-pdf-header/20-password-protected-pdf-header.pdf",
-      "csv": "corpus/20-password-protected-pdf-header/20-password-protected-pdf-header.golden.csv",
-      "qbo": "corpus/20-password-protected-pdf-header/20-password-protected-pdf-header.golden.qbo",
-      "meta": "corpus/20-password-protected-pdf-header/20-password-protected-pdf-header.meta.json"
+      "pdf": "corpus/20-encrypted-pdf-header/20-encrypted-pdf-header.pdf",
+      "csv": "corpus/20-encrypted-pdf-header/20-encrypted-pdf-header.golden.csv",
+      "qbo": "corpus/20-encrypted-pdf-header/20-encrypted-pdf-header.golden.qbo",
+      "meta": "corpus/20-encrypted-pdf-header/20-encrypted-pdf-header.meta.json"
     },
     {
       "id": "21-short-dates-across-new-year",

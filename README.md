@@ -10,7 +10,7 @@ Node.js 18+ and zero npm packages. From the repository root, run
 npm test
 ```
 
-The verifier regenerates expected bytes in memory and compares them with the checked-in files. It checks the 55-profile catalog, PDF cross-references, page streams, CSV running balances, QBO amounts, merchant text and FITIDs. Cases 13–30 also exercise specific layout and error conditions. The verifier reads this generator's PDF structure. It is a fixture test, not a general PDF importer.
+The verifier regenerates expected bytes in memory and compares them with the checked-in files. It checks the 55-profile catalog, PDF cross-references, page streams, CSV running balances, QBO amounts, merchant text and FITIDs. The test suite also reads printed posting lines and layout-specific controls for cases 01–10 and 13–30. The verifier reads this generator's PDF structure. It is a fixture test, not a general PDF importer.
 
 To rebuild the artifacts and offline presets after editing a case, run
 
@@ -36,6 +36,12 @@ npm run --silent bench -- --format markdown --input ./my-exports
 ```
 
 For candidate mode, put one `<case-id>.qbo` per case in the input directory, for example `21-short-dates-across-new-year.qbo`. Use the fixture OFX dialect with closed transaction blocks, two-decimal amounts, CREDIT or DEBIT types and the same posting order as the reference. Missing files and malformed rows fail the run. JSON uses strings for signed minor-unit deltas to preserve precision.
+
+A candidate file may begin with one UTF-8 BOM and use LF or CRLF line endings. Supply one OFX statement, a closed transaction list and a ledger balance. Posting dates must include a valid calendar year, month and day. A printed date such as 12/31 is assigned a year only when exactly one date falls in the statement period. The scorecard never guesses an omitted QBO year.
+
+The worksheet and fixture checks accept accounting parentheses and trailing minus signs. QBO amounts use a leading sign if needed, a decimal point and up to two fractional digits. The CSV generator prefixes formula-like merchant text with an apostrophe and rejects control characters in descriptions. Negative amounts remain numeric.
+
+Use the manifest paths for case 20. Its files live under `corpus/20-encrypted-pdf-header/`, and the original case ID still names candidate exports.
 
 The table reports three independent row checks and a statement-level balance check.
 
@@ -70,7 +76,7 @@ Amounts below are in major currency units. Each link opens a directory with the 
 | [`17-multicurrency-sgd-and-mixed-ccy-trap`](corpus/17-multicurrency-sgd-and-mixed-ccy-trap/) | SGD | 2,000.00 | 685.40 | 254.25 | 2,431.15 | 3 |
 | [`18-cross-month-continuity-and-dedup`](corpus/18-cross-month-continuity-and-dedup/) | USD | 1,000.00 | 1,205.00 | 575.25 | 1,629.75 | 4 |
 | [`19-qbo-sgml-escaping-and-fitid-bounds`](corpus/19-qbo-sgml-escaping-and-fitid-bounds/) | USD | 900.00 | 5.00 | 39.98 | 865.02 | 3 |
-| [`20-password-protected-pdf-header`](corpus/20-password-protected-pdf-header/) | USD | 1,500.00 | 625.40 | 99.35 | 2,026.05 | 3 |
+| [`20-password-protected-pdf-header`](corpus/20-encrypted-pdf-header/) | USD | 1,500.00 | 625.40 | 99.35 | 2,026.05 | 3 |
 | [`21-short-dates-across-new-year`](corpus/21-short-dates-across-new-year/) | USD | 850.00 | 905.40 | 640.40 | 1,115.00 | 3 |
 | [`22-fx-rounding-and-refund`](corpus/22-fx-rounding-and-refund/) | USD | 2,000.00 | 134.41 | 137.84 | 1,996.57 | 3 |
 | [`23-overdraft-parentheses`](corpus/23-overdraft-parentheses/) | GBP | 125.00 | 111.10 | 186.00 | 50.10 | 3 |
