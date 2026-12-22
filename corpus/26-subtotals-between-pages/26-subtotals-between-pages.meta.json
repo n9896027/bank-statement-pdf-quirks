@@ -1,0 +1,25 @@
+{
+  "id": "26-subtotals-between-pages",
+  "title": "Synthetic Case 26 - Page and cycle subtotals",
+  "bank_style": "Page and cycle subtotals",
+  "account_id": "SYN-AUD-0026",
+  "account_type": "CHECKING",
+  "currency": "AUD",
+  "decimals": 2,
+  "period_start": "2026-06-01",
+  "period_end": "2026-06-30",
+  "opening_minor": 500000,
+  "deposits_minor": 540000,
+  "withdrawals_minor": 350000,
+  "closing_minor": 690000,
+  "transaction_count": 4,
+  "page_count": 2,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "page_subtotal",
+    "balance_forward",
+    "dated_summary"
+  ],
+  "note": "Skip the two dated subtotals and both balance carryovers. Only four entries affect the ledger.",
+  "synthetic_only": true
+}

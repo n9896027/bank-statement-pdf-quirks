@@ -1,3 +1,4 @@
+import { verifyStress } from "./verify-stress.mjs";
 import assert from "node:assert/strict";
 import { joinPeriods, sumLedger } from "../scripts/ledger-checks.mjs";
 
@@ -15,11 +16,15 @@ export function verifyLayout(meta, pages, rows, cents, qbo) {
 
   // Printed balances are independent controls, including the unprinted card chain.
   const printed = lines.filter(line => /Opening|Closing|amount due/.test(line))
-    .map(line => cents(line.split(/ +/).at(-1).replace(/^U?S\$/, "")));
+    .map(line => {
+      const value = line.split(/ +/).at(-1).replace(/^U?S\$/, "");
+      return cents(meta.decimal_comma ? value.replaceAll(".", "").replace(",", ".") : value);
+    });
   const sign = meta.statement_sign_inverted ? -1 : 1;
   assert.equal(printed[0] * sign, meta.opening_minor);
   assert.equal((id === "17" ? printed[1] : printed.at(-1)) * sign, meta.closing_minor);
   if (id === "17") assert.equal(printed[3] - printed[2], meta.mixed_currency_trap.foreign_amount_minor);
+  if (Number(id) >= 21) verifyStress(meta, pages, rows, cents);
   if (id === "19" || id === "20") {
     const extracted = lines.filter(line => /^2026-\d\d-\d\d {2,}\S/.test(line)).map(line => line.split(/ {2,}/));
     assert.deepEqual(extracted, rows.map(row => [row[0], row[1], row[3]]));

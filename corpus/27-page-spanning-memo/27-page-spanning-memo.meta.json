@@ -1,0 +1,25 @@
+{
+  "id": "27-page-spanning-memo",
+  "title": "Synthetic Case 27 - Memo across a page break",
+  "bank_style": "Memo across a page break",
+  "account_id": "SYN-SGD-0027",
+  "account_type": "CHECKING",
+  "currency": "SGD",
+  "decimals": 2,
+  "period_start": "2026-07-01",
+  "period_end": "2026-07-31",
+  "opening_minor": 800000,
+  "deposits_minor": 65050,
+  "withdrawals_minor": 180025,
+  "closing_minor": 685025,
+  "transaction_count": 2,
+  "page_count": 2,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "continuation",
+    "page_break",
+    "memo_date"
+  ],
+  "note": "Join the continuation across the repeated page heading. The purchase order date belongs in the memo.",
+  "synthetic_only": true
+}

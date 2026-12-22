@@ -1,6 +1,6 @@
 {
   "name": "bank-statement-pdf-quirks",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Catalog of 55+ global bank statement PDF parsing quirks, synthetic test corpus, and exact-cent reconciliation benchmarks.",
   "type": "module",
   "license": "MIT",
@@ -9,7 +9,8 @@
   },
   "scripts": {
     "generate": "node scripts/generate-synthetic-corpus.mjs",
-    "test": "node tests/verify-corpus.mjs"
+    "test": "node tests/verify-corpus.mjs && node --test tests/*.test.mjs",
+    "bench": "node bin/quirks-bench.mjs"
   },
   "keywords": [
     "bank-statement",

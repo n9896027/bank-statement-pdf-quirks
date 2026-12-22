@@ -1,0 +1,25 @@
+{
+  "id": "22-fx-rounding-and-refund",
+  "title": "Synthetic Case 22 - FX refund at a new rate",
+  "bank_style": "FX refund at a new rate",
+  "account_id": "SYN-USD-0022",
+  "account_type": "CHECKING",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-02-01",
+  "period_end": "2026-02-28",
+  "opening_minor": 200000,
+  "deposits_minor": 13441,
+  "withdrawals_minor": 13784,
+  "closing_minor": 199657,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "fx_spread",
+    "foreign_amount",
+    "fee_split"
+  ],
+  "note": "The EUR refund uses a new rate. The USD 1.39 loss is already in the two booked amounts. Post the fee once.",
+  "synthetic_only": true
+}

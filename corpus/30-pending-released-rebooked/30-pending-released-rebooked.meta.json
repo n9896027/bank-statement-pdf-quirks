@@ -1,0 +1,25 @@
+{
+  "id": "30-pending-released-rebooked",
+  "title": "Synthetic Case 30 - Hold replaced by capture",
+  "bank_style": "Hold replaced by capture",
+  "account_id": "SYN-USD-0030",
+  "account_type": "CHECKING",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-10-01",
+  "period_end": "2026-10-31",
+  "opening_minor": 100000,
+  "deposits_minor": 245,
+  "withdrawals_minor": 14490,
+  "closing_minor": 85755,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "pending",
+    "hold_release",
+    "partial_capture"
+  ],
+  "note": "The hold and release cancel each other but neither belongs in the ledger. Keep both equal captures with distinct references.",
+  "synthetic_only": true
+}

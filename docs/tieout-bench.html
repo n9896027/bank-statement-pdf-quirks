@@ -37,7 +37,7 @@ button:enabled:hover{border-color:var(--green);background:#e5eee8}
 #fixture{font-size:15px;height:44px;padding-left:13px;border-radius:6px}
 nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-bottom:20px}
 nav .tag{color:#42534e}
-#case-index{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+#case-index{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px}
 nav button{display:grid;place-items:center;height:34px;padding:0;border-color:#c7d0c8;border-radius:6px;background:transparent;font:500 13px var(--mono);color:#344e45}
 #case-index button[aria-pressed=true]{border-color:var(--green);background:var(--green);color:white;font-weight:650}
 .steps{display:flex;align-items:center;gap:10px}
@@ -81,6 +81,7 @@ aside h2{font:26px/1.2 Georgia,serif;margin:12px 0 10px}
 aside p{font-size:14px;color:#e2ede7}
 aside button{margin-top:17px;background:#f3f6e9}
 pre{white-space:pre-wrap;font:13px/1.65 var(--mono);margin:16px 0 0;color:#c2e8cf;border-top:1px solid #487066;padding-top:13px}
+footer a{color:var(--green);font-weight:600}
 footer{padding:14px 0 18px;border-top:1px solid var(--line)}
 @media(max-width:1050px){
   nav{grid-template-columns:1fr auto;gap:10px}
@@ -172,7 +173,9 @@ footer{padding:14px 0 18px;border-top:1px solid var(--line)}
     </aside>
   </div>
 </main>
-<footer><span>Offline worksheet · No uploads or storage</span><span>All entries are synthetic. The worksheet uses embedded data and does not open PDFs.</span></footer>
+<footer><span>Offline worksheet · No uploads or storage</span><span>All entries are synthetic. The worksheet uses embedded data and does not open PDFs.</span>
+  <span>Working with client PDFs? <a href="https://statementlocal.app/download/" rel="noreferrer">StatementLocal desktop</a> processes statements offline.</span>
+</footer>
 <script id="presets" type="application/json">[
 {"id":"01-year-rollover-dec-jan","currency":"USD","decimals":2,"period":["2025-12-16","2026-01-15"],"totals":[1500000,1315050,457100,2357950],"rows":[["2025-12-28","STRIPE PAYOUT MERCH-8812",425050],["2025-12-30","AWS CLOUD SERVICES US-EAST",-112075],["2026-01-02","ACME CLIENT WIRE INV-904",890000],["2026-01-05","GUSTO PAYROLL TAX DEBIT",-345025]]},
 {"id":"02-unsigned-section-headers","currency":"USD","decimals":2,"period":["2026-02-01","2026-02-28"],"totals":[2845010,946090,423500,3367600],"rows":[["2026-02-03","MERCHANT BATCH DEPOSIT 4401",612000],["2026-02-11","CUSTOMER ACH REMITTANCE INV-221",334090],["2026-02-14","OFFICE LEASE COMMERCIAL PMT",-420000],["2026-02-22","MONTHLY TREASURY SERVICE FEE",-3500]]},
@@ -193,7 +196,17 @@ footer{padding:14px 0 18px;border-top:1px solid var(--line)}
 {"id":"17-multicurrency-sgd-and-mixed-ccy-trap","currency":"SGD","decimals":2,"period":["2026-05-01","2026-05-31"],"totals":[200000,68540,25425,243115],"rows":[["2026-05-04","FAST CREDIT PIER",68540],["2026-05-08","GIRO UTILITIES",-15525],["2026-05-19","PAYNOW STUDIO",-9900]],"mixed_currency_trap":{"action":"reject_merge","ledger_currency":"SGD","foreign_currency":"USD","foreign_amount_minor":7500,"foreign_description":"WIRE CREDIT"}},
 {"id":"18-cross-month-continuity-and-dedup","currency":"USD","decimals":2,"period":["2026-01-01","2026-02-28"],"totals":[100000,120500,57525,162975],"rows":[["2026-01-12","J01 CLIENT WIRE",82500],["2026-01-31","J02 FREIGHT",-12525],["2026-02-02","F01 SALES BATCH",38000],["2026-02-14","F02 LEASE",-45000]],"continuity":{"january_closing_minor":169975,"february_opening_minor":169975,"broken_opening_minor":169976,"duplicate_reference":"J02","raw_residual_minor":-12525}},
 {"id":"19-qbo-sgml-escaping-and-fitid-bounds","currency":"USD","decimals":2,"period":["2026-06-01","2026-06-30"],"totals":[90000,500,3998,86502],"rows":[["2026-06-05","PINE & CO \u003cEAST> \"A\"",-1999],["2026-06-05","PINE & CO \u003cEAST> \"B\"",-1999],["2026-06-08","CREDIT \u003cRETURN> & HANDLING",500]],"fitid_max_length":32,"encoded":"\u003cMEMO>PINE &amp; CO &lt;EAST&gt; &quot;A&quot;\u003c/MEMO>","fitids":["20260605-2E39B960CDD6-1","20260605-82F4A5B27B33-2","20260608-BDE883F3EE2B-1"]},
-{"id":"20-password-protected-pdf-header","currency":"USD","decimals":2,"period":["2026-07-01","2026-07-31"],"totals":[150000,62540,9935,202605],"rows":[["2026-07-03","CEDAR INVOICE",62540],["2026-07-09","OFFICE SUPPLIES",-8735],["2026-07-21","WIRE FEE",-1200]],"encryption":{"filter":"Standard","revision":2,"cipher":"RC4-40","test_password":"statement-demo-2026"},"marker":"/Encrypt 7 0 R"}
+{"id":"20-password-protected-pdf-header","currency":"USD","decimals":2,"period":["2026-07-01","2026-07-31"],"totals":[150000,62540,9935,202605],"rows":[["2026-07-03","CEDAR INVOICE",62540],["2026-07-09","OFFICE SUPPLIES",-8735],["2026-07-21","WIRE FEE",-1200]],"encryption":{"filter":"Standard","revision":2,"cipher":"RC4-40","test_password":"statement-demo-2026"},"marker":"/Encrypt 7 0 R"},
+{"id":"21-short-dates-across-new-year","currency":"USD","decimals":2,"period":["2026-12-28","2027-01-04"],"totals":[85000,90540,64040,111500],"rows":[["2026-12-28","NORTH RENT",-62500],["2026-12-31","NIGHT DEPOSIT",90540],["2027-01-04","WIRE FEE",-1540]],"note":"Infer the posting year from the eight-day period. The December deposit settles in January.","label":"Yearless posting dates"},
+{"id":"22-fx-rounding-and-refund","currency":"USD","decimals":2,"period":["2026-02-01","2026-02-28"],"totals":[200000,13441,13784,199657],"rows":[["2026-02-02","HOTEL BERLIN",-13580],["2026-02-03","FX SERVICE",-204],["2026-02-07","HOTEL REFUND",13441]],"note":"The EUR refund uses a new rate. The USD 1.39 loss is already in the two booked amounts. Post the fee once.","label":"FX refund at a new rate"},
+{"id":"23-overdraft-parentheses","currency":"GBP","decimals":2,"period":["2026-03-01","2026-03-31"],"totals":[12500,11110,18600,5010],"rows":[["2026-03-02","VAN LEASE",-18600],["2026-03-04","LEASE REBATE",4000],["2026-03-05","BACS IN",7110]],"note":"Read parentheses separately in each column. The rebate is a credit even while the account is overdrawn.","label":"Overdraft in parentheses"},
+{"id":"24-trailing-minus-reversal","currency":"CAD","decimals":2,"period":["2026-04-01","2026-04-30"],"totals":[250000,104525,209050,145475],"rows":[["2026-04-14","EFT REF A-19",-104525],["2026-04-14","REVERSAL REF A-19",104525],["2026-04-14","EFT REF A-20",-104525]],"note":"Keep all three postings. Only the minus after the last digit marks a debit. A hyphen in a reference has no sign.","label":"Trailing minus and reversal"},
+{"id":"25-card-cr-dr-inversion","currency":"USD","decimals":2,"period":["2026-05-01","2026-05-31"],"totals":[-60000,74580,24580,-10000],"rows":[["2026-05-04","RAIL PASS",-24580],["2026-05-06","REFUND RAIL",4580],["2026-05-14","PAYMENT",70000]],"note":"The amount due is a liability. DR increases the debt and CR reduces it. Check the sign of the closing balance.","label":"Card charges and credits"},
+{"id":"26-subtotals-between-pages","currency":"AUD","decimals":2,"period":["2026-06-01","2026-06-30"],"totals":[500000,540000,350000,690000],"rows":[["2026-06-03","INVOICE M1",450000],["2026-06-14","STOCK",-315025],["2026-06-15","INSURANCE",-34975],["2026-06-30","INVOICE M2",90000]],"note":"Skip the two dated subtotals and both balance carryovers. Only four entries affect the ledger.","label":"Page and cycle subtotals"},
+{"id":"27-page-spanning-memo","currency":"SGD","decimals":2,"period":["2026-07-01","2026-07-31"],"totals":[800000,65050,180025,685025],"rows":[["2026-07-02","FAST LANTERN TRADING PO 17 / 2026-06-30 PART 2 OF 3",-180025],["2026-07-05","PAYNOW EAST BAY UNIT 05-02",65050]],"note":"Join the continuation across the repeated page heading. The purchase order date belongs in the memo.","label":"Memo across a page break"},
+{"id":"28-euro-comma-value-date","currency":"EUR","decimals":2,"period":["2026-08-01","2026-08-31"],"totals":[123456,123456,151049,95863],"rows":[["2026-08-03","SEPA LINDEN",123456],["2026-08-11","MIETE",-150050],["2026-08-26","GEBUEHR",-999]],"note":"Use the booking date and read 1.234,56 as 123456 cents. Soll is the debit column and Haben is the credit column.","decimal_comma":true,"label":"European amount columns"},
+{"id":"29-leap-day-overnight","currency":"GBP","decimals":2,"period":["2028-02-28","2028-03-02"],"totals":[90000,21001,1301,109700],"rows":[["2028-02-29","MIDNIGHT POS",-1001],["2028-02-29","BACS PAY",21001],["2028-03-01","NIGHT BUS",-300]],"note":"Keep 29 February in this leap year. Use the posting date even when local events occurred the previous night.","label":"Leap day and midnight"},
+{"id":"30-pending-released-rebooked","currency":"USD","decimals":2,"period":["2026-10-01","2026-10-31"],"totals":[100000,245,14490,85755],"rows":[["2026-10-05","CAPTURE K7",-7245],["2026-10-05","CAPTURE K8",-7245],["2026-10-06","CREDIT K7",245]],"note":"The hold and release cancel each other but neither belongs in the ledger. Keep both equal captures with distinct references.","label":"Hold replaced by capture"}
 ]</script>
 <script>
 "use strict";
@@ -227,6 +240,10 @@ const notes = [
   "Two identical charges have distinct FITIDs. The QBO memo preserves punctuation with SGML entities.",
   "The trailer points to a Standard security dictionary. Detect encryption before reading the page stream."
 ];
+for (const c of cases.slice(titles.length)) {
+  titles.push(c.label);
+  notes.push(c.note);
+}
 const $ = id => document.getElementById(id);
 const fields = [...document.querySelectorAll(".equation input")];
 const selector = $("fixture");
@@ -278,7 +295,7 @@ function run() {
 function render(i) {
   index = i;
   selector.value = String(i);
-  const c = cases[i], eu = i === 8;
+  const c = cases[i], eu = i === 8 || Boolean(c.decimal_comma);
   $("grouping").value = previousFormat = eu ? "eu" : "us";
   $("decimals").value = c.decimals;
   const totals = c.totals.slice();

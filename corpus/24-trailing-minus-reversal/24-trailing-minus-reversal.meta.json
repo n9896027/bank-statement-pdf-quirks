@@ -1,0 +1,25 @@
+{
+  "id": "24-trailing-minus-reversal",
+  "title": "Synthetic Case 24 - Trailing minus and reversal",
+  "bank_style": "Trailing minus and reversal",
+  "account_id": "SYN-CAD-0024",
+  "account_type": "CHECKING",
+  "currency": "CAD",
+  "decimals": 2,
+  "period_start": "2026-04-01",
+  "period_end": "2026-04-30",
+  "opening_minor": 250000,
+  "deposits_minor": 104525,
+  "withdrawals_minor": 209050,
+  "closing_minor": 145475,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "trailing_minus",
+    "reversal",
+    "repeated_reference"
+  ],
+  "note": "Keep all three postings. Only the minus after the last digit marks a debit. A hyphen in a reference has no sign.",
+  "synthetic_only": true
+}

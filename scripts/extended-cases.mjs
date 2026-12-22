@@ -1,3 +1,4 @@
+import { stressCases } from "./stress-cases.mjs";
 import { demoPassword } from "./pdf-security.mjs";
 
 const tx = (date, description, amount_minor) => ({ date, description, amount_minor });
@@ -10,7 +11,7 @@ export function extendedCases(page) {
   function statement(id, title, currency, start, end, opening, quirks, transactions, pages, checks = {}) {
     const number = id.slice(0, 2);
     const account = "SYN-" + currency + "-00" + number;
-    const card = number === "16";
+    const card = number === "16" || number === "25";
     return {
       id, title: "Synthetic Case " + number + " - " + title, bank_style: title,
       account_id: account, account_type: card ? "CREDITCARD" : "CHECKING",
@@ -165,6 +166,7 @@ export function extendedCases(page) {
         "2026-07-09    OFFICE SUPPLIES                  -87.35",
         "2026-07-21    WIRE FEE                         -12.00",
         "Closing balance  2,026.05"
-      ]], { encryption: { filter: "Standard", revision: 2, cipher: "RC4-40", test_password: demoPassword } })
+      ]], { encryption: { filter: "Standard", revision: 2, cipher: "RC4-40", test_password: demoPassword } }),
+    ...stressCases(statement, tx)
   ];
 }

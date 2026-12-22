@@ -1,0 +1,25 @@
+{
+  "id": "29-leap-day-overnight",
+  "title": "Synthetic Case 29 - Leap day and midnight",
+  "bank_style": "Leap day and midnight",
+  "account_id": "SYN-GBP-0029",
+  "account_type": "CHECKING",
+  "currency": "GBP",
+  "decimals": 2,
+  "period_start": "2028-02-28",
+  "period_end": "2028-03-02",
+  "opening_minor": 90000,
+  "deposits_minor": 21001,
+  "withdrawals_minor": 1301,
+  "closing_minor": 109700,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "leap_day",
+    "posting_date",
+    "cutoff"
+  ],
+  "note": "Keep 29 February in this leap year. Use the posting date even when local events occurred the previous night.",
+  "synthetic_only": true
+}

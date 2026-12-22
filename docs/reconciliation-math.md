@@ -30,6 +30,12 @@ A zero residual is necessary but leaves several questions open. The following co
 | 18 | Compare the January close and February opening before joining. A one-cent gap must stop the join. Replaying J02 produces a residual of -12525 cents. Removing its repeated copy restores zero. |
 | 19 | Keep distinct same-day entries. Escape the merchant text after truncating the name, then check the decoded name and memo against CSV. |
 | 20 | Follow the trailer's `/Encrypt` reference and read the stream using the public test password. An unreadable page cannot establish a zero balance. |
+| 21, 29 | Prefer the posting date over a value date or a late-night event. Validate the full year and leap day. |
+| 22 | The USD refund is 139 cents less than the original charge. The difference is memo text. Book the separate fee once. |
+| 23–25 | Determine the sign of the amount separately from the running balance or the amount due. Retain repeated references on reversals. |
+| 26, 27 | Discard subtotals, page headers and carryovers while retaining a memo that spans pages. |
+| 28 | Use the booking date and the debit or credit column with decimal-comma amounts. |
+| 30 | Dropping two equal captures or including a hold and its release can corrupt row counts even when totals look plausible. |
 
 ## Stable transaction IDs
 
@@ -37,4 +43,4 @@ The fixture ID includes a date, a digest prefix derived from the synthetic accou
 
 ## Verification
 
-Run `npm test` at the repository root. See the [20-case table](../README.md#synthetic-statements) and [machine-readable manifest](../corpus/manifest.json) for the expected files.
+Run `npm test` at the repository root. See the [30-case table](../README.md#synthetic-statements) and [machine-readable manifest](../corpus/manifest.json) for the expected files.

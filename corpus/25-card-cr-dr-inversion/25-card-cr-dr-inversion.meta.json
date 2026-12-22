@@ -1,0 +1,25 @@
+{
+  "id": "25-card-cr-dr-inversion",
+  "title": "Synthetic Case 25 - Card charges and credits",
+  "bank_style": "Card charges and credits",
+  "account_id": "SYN-USD-0025",
+  "account_type": "CREDITCARD",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-05-01",
+  "period_end": "2026-05-31",
+  "opening_minor": -60000,
+  "deposits_minor": 74580,
+  "withdrawals_minor": 24580,
+  "closing_minor": -10000,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": true,
+  "quirks_tested": [
+    "card_liability",
+    "cr_dr",
+    "inverted_polarity"
+  ],
+  "note": "The amount due is a liability. DR increases the debt and CR reduces it. Check the sign of the closing balance.",
+  "synthetic_only": true
+}

@@ -1,6 +1,6 @@
 # Bank Statement PDF Quirks
 
-A test corpus for statement parsers and accounting exports. Each of the 20 synthetic PDF 1.4 statements comes with a golden CSV, a QBO file and JSON metadata. The [manifest](corpus/manifest.json) lists every path. All accounts and transactions are fictional. Each metadata file sets `synthetic_only` to `true`.
+A test corpus for statement parsers and accounting exports. Each of the 30 synthetic PDF 1.4 statements comes with a golden CSV, a QBO file and JSON metadata. The [manifest](corpus/manifest.json) lists every path. All accounts and transactions are fictional. Each metadata file sets `synthetic_only` to `true`.
 
 ## Run the checks
 
@@ -10,7 +10,7 @@ Node.js 18+ and zero npm packages. From the repository root, run
 npm test
 ```
 
-The verifier regenerates expected bytes in memory and compares them with the checked-in files. It checks the 55-profile catalog, PDF cross-references, page streams, CSV running balances, QBO amounts, merchant text and FITIDs. Cases 13–20 also exercise specific layout and error conditions. The verifier reads this generator's PDF structure. It is a fixture test, not a general PDF importer.
+The verifier regenerates expected bytes in memory and compares them with the checked-in files. It checks the 55-profile catalog, PDF cross-references, page streams, CSV running balances, QBO amounts, merchant text and FITIDs. Cases 13–30 also exercise specific layout and error conditions. The verifier reads this generator's PDF structure. It is a fixture test, not a general PDF importer.
 
 To rebuild the artifacts and offline presets after editing a case, run
 
@@ -24,6 +24,26 @@ Open [the tie-out worksheet](docs/tieout-bench.html) from a local checkout in a 
 ```text
 opening_minor + deposits_minor - withdrawals_minor = closing_minor
 ```
+
+## Benchmark an export
+
+Run the bundled QBO files against the golden CSV rows and statement metadata, or supply your own exports.
+
+```sh
+npm run bench
+npm run --silent bench -- --json
+npm run --silent bench -- --format markdown --input ./my-exports
+```
+
+For candidate mode, put one `<case-id>.qbo` per case in the input directory, for example `21-short-dates-across-new-year.qbo`. Use the fixture OFX dialect with closed transaction blocks, two-decimal amounts, CREDIT or DEBIT types and the same posting order as the reference. Missing files and malformed rows fail the run. JSON uses strings for signed minor-unit deltas to preserve precision.
+
+The table reports three independent row checks and a statement-level balance check.
+
+- **Zero delta** requires the expected currency, ending balance and a zero residual in that currency. No currencies are added together.
+- **Polarity** checks the amount sign and transaction type. **Dates** use the first eight digits of DTPOSTED. **Amounts** must agree to the cent.
+- Each case uses the larger of expected and observed row counts as its denominator. Missing files receive zero correct rows. All checks must pass for exit code 0.
+
+The default score measures consistency between the bundled exports. To evaluate a parser, feed it the PDFs and run the benchmark against its QBO files. Case 30 shows why a zero residual alone can miss two extra rows.
 
 ## Synthetic statements
 
@@ -51,6 +71,16 @@ Amounts below are in major currency units. Each link opens a directory with the 
 | [`18-cross-month-continuity-and-dedup`](corpus/18-cross-month-continuity-and-dedup/) | USD | 1,000.00 | 1,205.00 | 575.25 | 1,629.75 | 4 |
 | [`19-qbo-sgml-escaping-and-fitid-bounds`](corpus/19-qbo-sgml-escaping-and-fitid-bounds/) | USD | 900.00 | 5.00 | 39.98 | 865.02 | 3 |
 | [`20-password-protected-pdf-header`](corpus/20-password-protected-pdf-header/) | USD | 1,500.00 | 625.40 | 99.35 | 2,026.05 | 3 |
+| [`21-short-dates-across-new-year`](corpus/21-short-dates-across-new-year/) | USD | 850.00 | 905.40 | 640.40 | 1,115.00 | 3 |
+| [`22-fx-rounding-and-refund`](corpus/22-fx-rounding-and-refund/) | USD | 2,000.00 | 134.41 | 137.84 | 1,996.57 | 3 |
+| [`23-overdraft-parentheses`](corpus/23-overdraft-parentheses/) | GBP | 125.00 | 111.10 | 186.00 | 50.10 | 3 |
+| [`24-trailing-minus-reversal`](corpus/24-trailing-minus-reversal/) | CAD | 2,500.00 | 1,045.25 | 2,090.50 | 1,454.75 | 3 |
+| [`25-card-cr-dr-inversion`](corpus/25-card-cr-dr-inversion/) | USD | -600.00 | 745.80 | 245.80 | -100.00 | 3 |
+| [`26-subtotals-between-pages`](corpus/26-subtotals-between-pages/) | AUD | 5,000.00 | 5,400.00 | 3,500.00 | 6,900.00 | 4 |
+| [`27-page-spanning-memo`](corpus/27-page-spanning-memo/) | SGD | 8,000.00 | 650.50 | 1,800.25 | 6,850.25 | 2 |
+| [`28-euro-comma-value-date`](corpus/28-euro-comma-value-date/) | EUR | 1,234.56 | 1,234.56 | 1,510.49 | 958.63 | 3 |
+| [`29-leap-day-overnight`](corpus/29-leap-day-overnight/) | GBP | 900.00 | 210.01 | 13.01 | 1,097.00 | 3 |
+| [`30-pending-released-rebooked`](corpus/30-pending-released-rebooked/) | USD | 1,000.00 | 2.45 | 144.90 | 857.55 | 3 |
 
 ### Checks beyond a zero residual
 
@@ -59,6 +89,9 @@ Amounts below are in major currency units. Each link opens a directory with the 
 - **17 and 18** test consolidation. Reject the USD wallet before summing SGD. Check continuity between months even if each period balances independently. The duplicate in case 18 changes the residual by -12525 cents.
 - **19** preserves `&`, `<`, `>` and `"` in merchant names. Two same-day purchases of 19.99 retain distinct FITIDs of at most 32 characters.
 - **20** uses a deterministic legacy RC4 PDF fixture. Its public test password is `statement-demo-2026`. Use it only for reader compatibility tests. The golden files remain readable without a password.
+
+- **21–25** cover yearless posting dates, a refund at a different exchange rate, overdraft parentheses, suffix signs and card liabilities.
+- **26–30** cover dated subtotals, a memo split across pages, decimal commas, leap-day cutoffs and pending holds.
 
 For an optional independent check of case 20, run this with Python and an existing installation of pypdf. Neither is needed by the Node test suite.
 
@@ -91,4 +124,4 @@ Use fictional identifiers and transactions only. Include the expected ledger and
 
 ## Related tools
 
-For a statement conversion workflow, see [StatementLocal](https://statementlocal.app). For PDF structure and metadata checks, see the [Picily PDF Bank Statement Inspector](https://picily.com/tools/pdf-bank-statement-inspector/).
+For client statements, [StatementLocal desktop](https://statementlocal.app/download/) converts PDFs to accounting formats offline. For PDF structure and metadata checks, see the [Picily PDF Bank Statement Inspector](https://picily.com/tools/pdf-bank-statement-inspector/).

@@ -1,0 +1,25 @@
+{
+  "id": "23-overdraft-parentheses",
+  "title": "Synthetic Case 23 - Overdraft in parentheses",
+  "bank_style": "Overdraft in parentheses",
+  "account_id": "SYN-GBP-0023",
+  "account_type": "CHECKING",
+  "currency": "GBP",
+  "decimals": 2,
+  "period_start": "2026-03-01",
+  "period_end": "2026-03-31",
+  "opening_minor": 12500,
+  "deposits_minor": 11110,
+  "withdrawals_minor": 18600,
+  "closing_minor": 5010,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "parentheses",
+    "overdraft",
+    "running_balance"
+  ],
+  "note": "Read parentheses separately in each column. The rebate is a credit even while the account is overdrawn.",
+  "synthetic_only": true
+}

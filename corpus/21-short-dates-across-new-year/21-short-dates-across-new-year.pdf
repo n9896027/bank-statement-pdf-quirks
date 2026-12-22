@@ -1,0 +1,69 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 707 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 42 740 Tm
+(SYNTHETIC  /  Yearless posting dates) Tj
+/F1 9 Tf
+1 0 0 1 42 722 Tm
+(2026-12-28 to 2027-01-04    USD    Account: SYN-USD-0021    Page 1 of 1) Tj
+/F1 9 Tf
+1 0 0 1 42 704 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 686 Tm
+(Opening balance  850.00) Tj
+/F1 9 Tf
+1 0 0 1 42 668 Tm
+(Posted  Value   Details                                 Amount) Tj
+/F1 9 Tf
+1 0 0 1 42 650 Tm
+(12/28   12/29   NORTH RENT                             -625.00) Tj
+/F1 9 Tf
+1 0 0 1 42 632 Tm
+(12/31   01/02   NIGHT DEPOSIT                          +905.40) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+(01/04   01/04   WIRE FEE                                -15.40) Tj
+/F1 9 Tf
+1 0 0 1 42 596 Tm
+(Closing balance  1,115.00) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 21 - Yearless posting dates) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001023 00000 n 
+0000001159 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1290
+%%EOF

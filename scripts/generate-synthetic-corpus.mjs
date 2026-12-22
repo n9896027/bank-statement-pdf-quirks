@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Zero-dependency synthetic bank statement corpus generator.
- * Produces 20 structurally valid PDF 1.4 statements containing deliberate
+ * Produces 30 structurally valid PDF 1.4 statements containing deliberate
  * real-world layout traps alongside exact-cent golden CSV, QBO, and metadata files.
  *
  * Account identifiers and transactions are fictional. Brand names describe layout families.
@@ -859,6 +859,7 @@ export function generateAll(emit = writeArtifact) {
       totals: [spec.opening_minor, depositsMinor, withdrawalsMinor, spec.closing_minor],
       rows: spec.transactions.map(t => [t.date, t.description, t.amount_minor]),
       ...spec.checks,
+      ...(spec.checks?.note && { label: spec.bank_style }),
       ...(spec.checks?.fitid_max_length && {
         encoded: qboText.match(/<MEMO>[^<]+<\/MEMO>/)[0],
         fitids: [...qboText.matchAll(/<FITID>([^<]+)/g)].map(match => match[1])

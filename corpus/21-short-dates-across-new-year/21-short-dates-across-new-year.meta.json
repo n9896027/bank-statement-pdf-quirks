@@ -1,0 +1,25 @@
+{
+  "id": "21-short-dates-across-new-year",
+  "title": "Synthetic Case 21 - Yearless posting dates",
+  "bank_style": "Yearless posting dates",
+  "account_id": "SYN-USD-0021",
+  "account_type": "CHECKING",
+  "currency": "USD",
+  "decimals": 2,
+  "period_start": "2026-12-28",
+  "period_end": "2027-01-04",
+  "opening_minor": 85000,
+  "deposits_minor": 90540,
+  "withdrawals_minor": 64040,
+  "closing_minor": 111500,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "short_dates",
+    "year_rollover",
+    "value_date"
+  ],
+  "note": "Infer the posting year from the eight-day period. The December deposit settles in January.",
+  "synthetic_only": true
+}

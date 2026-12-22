@@ -2,11 +2,12 @@
 /**
  * Deterministic verification suite for bank-statement-pdf-quirks:
  * 1. Validates catalog/banks-quirks-55.json schema and regional counts.
- * 2. Regenerates and compares the 20-case synthetic PDF + golden CSV/QBO corpus.
+ * 2. Regenerates and compares the 30-case synthetic PDF + golden CSV/QBO corpus.
  * 3. Audits raw PDF 1.4 byte structure (header, xref offset, page count, streams, EOF).
  * 4. Proves exact-cent reconciliation using integer minor-unit arithmetic (zero floats).
  */
 
+import { parseCsvLine } from "../scripts/golden-csv.mjs";
 import { verifyLayout } from "./verify-layouts.mjs";
 import { demoSecurity } from "../scripts/pdf-security.mjs";
 import assert from "node:assert/strict";
@@ -30,34 +31,6 @@ function decimalStringToMinor(str, decimals = 2) {
   const frac = decimals > 0 ? BigInt(fracRaw.padEnd(decimals, "0")) : 0n;
   const scale = 10n ** BigInt(decimals);
   return Number(BigInt(sign) * (whole * scale + frac));
-}
-
-function parseCsvLine(line) {
-  const out = [];
-  let cur = "";
-  let inQuotes = false;
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i];
-    if (inQuotes) {
-      if (ch === '"' && line[i + 1] === '"') {
-        cur += '"';
-        i++;
-      } else if (ch === '"') {
-        inQuotes = false;
-      } else {
-        cur += ch;
-      }
-    } else if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === ",") {
-      out.push(cur);
-      cur = "";
-    } else {
-      cur += ch;
-    }
-  }
-  out.push(cur);
-  return out;
 }
 
 function verifyCatalog() {
@@ -306,10 +279,10 @@ function main() {
     const file = fs.readFileSync(path.join(ROOT_DIR, relative));
     assert.ok(file.equals(Buffer.from(data)), `Stale artifact: ${relative}. Run npm run generate.`);
   });
-  assert.equal(manifest.total_cases, 20);
+  assert.equal(manifest.total_cases, 30);
   assert.equal(manifest.synthetic_only, true);
   assert.deepEqual(manifest.cases.map(c => c.id.slice(0, 2)),
-    Array.from({ length: 20 }, (_, i) => String(i + 1).padStart(2, "0")));
+    Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(2, "0")));
 
   for (const entry of manifest.cases) {
     verifyCase(entry);

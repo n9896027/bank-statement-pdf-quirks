@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "synthetic_only": true,
-  "total_cases": 20,
+  "total_cases": 30,
   "cases": [
     {
       "id": "01-year-rollover-dec-jan",
@@ -288,6 +288,156 @@
       "csv": "corpus/20-password-protected-pdf-header/20-password-protected-pdf-header.golden.csv",
       "qbo": "corpus/20-password-protected-pdf-header/20-password-protected-pdf-header.golden.qbo",
       "meta": "corpus/20-password-protected-pdf-header/20-password-protected-pdf-header.meta.json"
+    },
+    {
+      "id": "21-short-dates-across-new-year",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "short_dates",
+        "year_rollover",
+        "value_date"
+      ],
+      "pdf": "corpus/21-short-dates-across-new-year/21-short-dates-across-new-year.pdf",
+      "csv": "corpus/21-short-dates-across-new-year/21-short-dates-across-new-year.golden.csv",
+      "qbo": "corpus/21-short-dates-across-new-year/21-short-dates-across-new-year.golden.qbo",
+      "meta": "corpus/21-short-dates-across-new-year/21-short-dates-across-new-year.meta.json"
+    },
+    {
+      "id": "22-fx-rounding-and-refund",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "fx_spread",
+        "foreign_amount",
+        "fee_split"
+      ],
+      "pdf": "corpus/22-fx-rounding-and-refund/22-fx-rounding-and-refund.pdf",
+      "csv": "corpus/22-fx-rounding-and-refund/22-fx-rounding-and-refund.golden.csv",
+      "qbo": "corpus/22-fx-rounding-and-refund/22-fx-rounding-and-refund.golden.qbo",
+      "meta": "corpus/22-fx-rounding-and-refund/22-fx-rounding-and-refund.meta.json"
+    },
+    {
+      "id": "23-overdraft-parentheses",
+      "currency": "GBP",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "parentheses",
+        "overdraft",
+        "running_balance"
+      ],
+      "pdf": "corpus/23-overdraft-parentheses/23-overdraft-parentheses.pdf",
+      "csv": "corpus/23-overdraft-parentheses/23-overdraft-parentheses.golden.csv",
+      "qbo": "corpus/23-overdraft-parentheses/23-overdraft-parentheses.golden.qbo",
+      "meta": "corpus/23-overdraft-parentheses/23-overdraft-parentheses.meta.json"
+    },
+    {
+      "id": "24-trailing-minus-reversal",
+      "currency": "CAD",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "trailing_minus",
+        "reversal",
+        "repeated_reference"
+      ],
+      "pdf": "corpus/24-trailing-minus-reversal/24-trailing-minus-reversal.pdf",
+      "csv": "corpus/24-trailing-minus-reversal/24-trailing-minus-reversal.golden.csv",
+      "qbo": "corpus/24-trailing-minus-reversal/24-trailing-minus-reversal.golden.qbo",
+      "meta": "corpus/24-trailing-minus-reversal/24-trailing-minus-reversal.meta.json"
+    },
+    {
+      "id": "25-card-cr-dr-inversion",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "card_liability",
+        "cr_dr",
+        "inverted_polarity"
+      ],
+      "pdf": "corpus/25-card-cr-dr-inversion/25-card-cr-dr-inversion.pdf",
+      "csv": "corpus/25-card-cr-dr-inversion/25-card-cr-dr-inversion.golden.csv",
+      "qbo": "corpus/25-card-cr-dr-inversion/25-card-cr-dr-inversion.golden.qbo",
+      "meta": "corpus/25-card-cr-dr-inversion/25-card-cr-dr-inversion.meta.json"
+    },
+    {
+      "id": "26-subtotals-between-pages",
+      "currency": "AUD",
+      "pages": 2,
+      "transactions": 4,
+      "quirks_tested": [
+        "page_subtotal",
+        "balance_forward",
+        "dated_summary"
+      ],
+      "pdf": "corpus/26-subtotals-between-pages/26-subtotals-between-pages.pdf",
+      "csv": "corpus/26-subtotals-between-pages/26-subtotals-between-pages.golden.csv",
+      "qbo": "corpus/26-subtotals-between-pages/26-subtotals-between-pages.golden.qbo",
+      "meta": "corpus/26-subtotals-between-pages/26-subtotals-between-pages.meta.json"
+    },
+    {
+      "id": "27-page-spanning-memo",
+      "currency": "SGD",
+      "pages": 2,
+      "transactions": 2,
+      "quirks_tested": [
+        "continuation",
+        "page_break",
+        "memo_date"
+      ],
+      "pdf": "corpus/27-page-spanning-memo/27-page-spanning-memo.pdf",
+      "csv": "corpus/27-page-spanning-memo/27-page-spanning-memo.golden.csv",
+      "qbo": "corpus/27-page-spanning-memo/27-page-spanning-memo.golden.qbo",
+      "meta": "corpus/27-page-spanning-memo/27-page-spanning-memo.meta.json"
+    },
+    {
+      "id": "28-euro-comma-value-date",
+      "currency": "EUR",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "decimal_comma",
+        "grouping_dot",
+        "dual_date"
+      ],
+      "pdf": "corpus/28-euro-comma-value-date/28-euro-comma-value-date.pdf",
+      "csv": "corpus/28-euro-comma-value-date/28-euro-comma-value-date.golden.csv",
+      "qbo": "corpus/28-euro-comma-value-date/28-euro-comma-value-date.golden.qbo",
+      "meta": "corpus/28-euro-comma-value-date/28-euro-comma-value-date.meta.json"
+    },
+    {
+      "id": "29-leap-day-overnight",
+      "currency": "GBP",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "leap_day",
+        "posting_date",
+        "cutoff"
+      ],
+      "pdf": "corpus/29-leap-day-overnight/29-leap-day-overnight.pdf",
+      "csv": "corpus/29-leap-day-overnight/29-leap-day-overnight.golden.csv",
+      "qbo": "corpus/29-leap-day-overnight/29-leap-day-overnight.golden.qbo",
+      "meta": "corpus/29-leap-day-overnight/29-leap-day-overnight.meta.json"
+    },
+    {
+      "id": "30-pending-released-rebooked",
+      "currency": "USD",
+      "pages": 1,
+      "transactions": 3,
+      "quirks_tested": [
+        "pending",
+        "hold_release",
+        "partial_capture"
+      ],
+      "pdf": "corpus/30-pending-released-rebooked/30-pending-released-rebooked.pdf",
+      "csv": "corpus/30-pending-released-rebooked/30-pending-released-rebooked.golden.csv",
+      "qbo": "corpus/30-pending-released-rebooked/30-pending-released-rebooked.golden.qbo",
+      "meta": "corpus/30-pending-released-rebooked/30-pending-released-rebooked.meta.json"
     }
   ]
 }

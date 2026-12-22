@@ -1,0 +1,75 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Length 873 >>
+stream
+BT
+/F2 12 Tf
+1 0 0 1 42 740 Tm
+(SYNTHETIC  /  Hold replaced by capture) Tj
+/F1 9 Tf
+1 0 0 1 42 722 Tm
+(2026-10-01 to 2026-10-31    USD    Account: SYN-USD-0030    Page 1 of 1) Tj
+/F1 9 Tf
+1 0 0 1 42 704 Tm
+() Tj
+/F1 9 Tf
+1 0 0 1 42 686 Tm
+(Opening balance  1,000.00) Tj
+/F1 9 Tf
+1 0 0 1 42 668 Tm
+(Posted      Details                       Amount    State) Tj
+/F1 9 Tf
+1 0 0 1 42 650 Tm
+(2026-10-03  AUTH K7                       -80.00    PENDING) Tj
+/F1 9 Tf
+1 0 0 1 42 632 Tm
+(2026-10-05  RELEASE K7                    +80.00    HOLD) Tj
+/F1 9 Tf
+1 0 0 1 42 614 Tm
+(2026-10-05  CAPTURE K7                    -72.45    BOOKED) Tj
+/F1 9 Tf
+1 0 0 1 42 596 Tm
+(2026-10-05  CAPTURE K8                    -72.45    BOOKED) Tj
+/F1 9 Tf
+1 0 0 1 42 578 Tm
+(2026-10-06  CREDIT K7                      +2.45    BOOKED) Tj
+/F1 9 Tf
+1 0 0 1 42 560 Tm
+(Closing balance  857.55) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Title (Synthetic Case 30 - Hold replaced by capture) /Producer (bank-statement-pdf-quirks synthetic generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000193 00000 n 
+0000000266 00000 n 
+0000001189 00000 n 
+0000001325 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1458
+%%EOF

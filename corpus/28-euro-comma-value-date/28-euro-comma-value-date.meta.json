@@ -1,0 +1,26 @@
+{
+  "id": "28-euro-comma-value-date",
+  "title": "Synthetic Case 28 - European amount columns",
+  "bank_style": "European amount columns",
+  "account_id": "SYN-EUR-0028",
+  "account_type": "CHECKING",
+  "currency": "EUR",
+  "decimals": 2,
+  "period_start": "2026-08-01",
+  "period_end": "2026-08-31",
+  "opening_minor": 123456,
+  "deposits_minor": 123456,
+  "withdrawals_minor": 151049,
+  "closing_minor": 95863,
+  "transaction_count": 3,
+  "page_count": 1,
+  "statement_sign_inverted": false,
+  "quirks_tested": [
+    "decimal_comma",
+    "grouping_dot",
+    "dual_date"
+  ],
+  "note": "Use the booking date and read 1.234,56 as 123456 cents. Soll is the debit column and Haben is the credit column.",
+  "decimal_comma": true,
+  "synthetic_only": true
+}
